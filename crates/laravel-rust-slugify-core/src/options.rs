@@ -38,6 +38,7 @@ pub struct SlugifyOptions {
     trim: bool,
     strip_tags: bool,
     rulesets: Vec<String>,
+    ruleset: Option<String>,
 }
 
 impl Default for SlugifyOptions {
@@ -58,6 +59,7 @@ impl SlugifyOptions {
             trim: true,
             strip_tags: false,
             rulesets: DEFAULT_RULESETS.iter().map(|&s| s.to_owned()).collect(),
+            ruleset: None,
         }
     }
 
@@ -129,6 +131,15 @@ impl SlugifyOptions {
         self
     }
 
+    /// Sets a default per-call ruleset layered on top of active rules unless overridden per call.
+    ///
+    /// PHP equivalent: `$options['ruleset']` passed to `Slugify::__construct`.
+    #[must_use]
+    pub fn ruleset(mut self, ruleset: impl Into<String>) -> Self {
+        self.ruleset = Some(ruleset.into());
+        self
+    }
+
     /// Returns the configured regular expression string.
     #[must_use]
     pub fn get_regexp(&self) -> &str {
@@ -169,6 +180,12 @@ impl SlugifyOptions {
     #[must_use]
     pub fn get_rulesets(&self) -> &[String] {
         &self.rulesets
+    }
+
+    /// Returns the optional default per-call ruleset configured at construction time.
+    #[must_use]
+    pub fn get_ruleset(&self) -> Option<&str> {
+        self.ruleset.as_deref()
     }
 }
 

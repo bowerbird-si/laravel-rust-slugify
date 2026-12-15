@@ -281,6 +281,30 @@
                 "strip_tags": true
             },
             "input": "Hello <script>alert(1)</script> World"
+        },
+        {
+            "id": "option-strip-tags-true-embedded-nul-and-nested",
+            "fn": "slugify",
+            "call_options": {
+                "strip_tags": true
+            },
+            "input": "a<b>\u0000c</b><d<e>>f <g< h>i"
+        },
+        {
+            "id": "option-regexp-hash-delimiter-x-flag",
+            "fn": "slugify",
+            "call_options": {
+                "regexp": "#a\\#b#x"
+            },
+            "input": "a#b a b"
+        },
+        {
+            "id": "option-ctor-ruleset-merges-on-call",
+            "fn": "slugify",
+            "constructor_options": {
+                "ruleset": "turkish"
+            },
+            "input": "für"
         }
     ]
 }

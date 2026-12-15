@@ -25,7 +25,7 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 142
+count = 145
 source = "self"
 
 [parity]
@@ -98,8 +98,10 @@ status = "covered"
 core = true
 tests = [
   "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::options_fixtures_match_php",
   "conformance/cases/rulesets.json#ruleset-per-call-override-does-not-mutate",
   "conformance/cases/rulesets.json#ruleset-unknown-per-call",
+  "conformance/cases/options.json#option-ctor-ruleset-merges-on-call",
 ]
 
 [[ability]]
@@ -173,6 +175,7 @@ tests = [
   "conformance/cases/options.json#option-regexp-preserve-dots-ctor",
   "conformance/cases/options.json#option-regexp-tilde-delimiter-and-i-flag",
   "conformance/cases/options.json#option-regexp-unicode-flag",
+  "conformance/cases/options.json#option-regexp-hash-delimiter-x-flag",
 ]
 
 [[ability]]
@@ -220,6 +223,7 @@ tests = [
   "conformance/cases/options.json#option-strip-tags-true-html-and-comment",
   "conformance/cases/options.json#option-strip-tags-true-unclosed-tag",
   "conformance/cases/options.json#option-strip-tags-true-php-tag-and-comment-gt",
+  "conformance/cases/options.json#option-strip-tags-true-embedded-nul-and-nested",
 ]
 
 [[ability]]
@@ -727,7 +731,7 @@ id = "slugify.bounds"
 upstream = "Unbounded input/regex execution and unvalidated FileRuleProvider paths"
 status = "diverged"
 core = false
-reason = "Enforces configurable Limits on input length (default 1 MiB), pattern length (4 KiB), compiled regex size (1 MiB), lookaround backtrack steps (1,000,000), active rule count (50,000), and rule file size (2 MiB), and rejects path traversal characters in FileRuleProvider ruleset names with typed SlugifyError variants."
+reason = "Enforces configurable Limits on raw input length before expansion (default 1 MiB), pattern length (4 KiB), compiled regex size (1 MiB), lookaround backtrack steps (1,000,000), active rule count (50,000), and rule file size (2 MiB), and rejects path traversal characters in FileRuleProvider ruleset names (trusted directory required because file opens follow symlinks)."
 tests = [
   "crates/laravel-rust-slugify-core/tests/behavior.rs::enforces_input_length_limit",
   "crates/laravel-rust-slugify-core/tests/behavior.rs::enforces_pattern_length_and_regex_size_limits",
@@ -735,6 +739,13 @@ tests = [
   "crates/laravel-rust-slugify-core/tests/behavior.rs::enforces_rule_count_limit",
   "crates/laravel-rust-slugify-core/tests/behavior.rs::file_rule_provider_rejects_traversal_and_oversized_and_malformed_files",
 ]
+
+[[ability]]
+id = "slugify.engine_differences"
+upstream = "PCRE byte-mode shorthands, preg_replace separator backreferences, and PHP array_merge numeric key reindexing"
+status = "diverged"
+core = false
+reason = "Rust regex/fancy-regex always operates on UTF-8 (so \\w without /u matches Unicode word characters and $ without /m matches end-of-string only, not before a trailing newline), treats separator literally without $1 backreference expansion, and keeps string keys intact instead of PHP array_merge numeric-key reindexing."
 
 [[ability]]
 id = "bridge.non_laravel"

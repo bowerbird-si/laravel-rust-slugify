@@ -186,6 +186,9 @@ impl Slugify {
 
     /// Adds a single custom transliteration rule to this instance.
     ///
+    /// Updates are transactional: if rebuilding the transliterator fails, the active rule map
+    /// remains unchanged.
+    ///
     /// PHP equivalent: `Slugify::addRule($character, $replacement)`.
     pub fn add_rule(
         &mut self,
@@ -201,8 +204,11 @@ impl Slugify {
                     limit: max_rules,
                 });
             }
-            self.rules.insert(key, replacement.into());
-            self.transliterator = Arc::new(Transliterator::build(&self.rules)?);
+            let mut next = self.rules.clone();
+            next.insert(key, replacement.into());
+            let transliterator = Arc::new(Transliterator::build(&next)?);
+            self.rules = next;
+            self.transliterator = transliterator;
         }
         Ok(self)
     }
@@ -299,7 +305,8 @@ impl Slugify {
             _ => Arc::clone(&self.compiled_regexp),
         };
 
-        let transliterator = match overrides.get_ruleset() {
+        let effective_ruleset = overrides.get_ruleset().or_else(|| self.options.get_ruleset());
+        let transliterator = match effective_ruleset {
             Some(ruleset) => {
                 let extra = self.provider.get_rules(ruleset)?;
                 let mut merged = self.rules.clone();

@@ -37,9 +37,11 @@ The `regexp` option accepts PCRE delimited syntax (`/.../`, `~...~`, `#...#`, or
 
 Standard patterns without lookarounds or backreferences run on Rust's linear-time `regex` engine with zero backtracking. Patterns that use lookarounds (such as `/(?<=[[:^upper:]])(?=[[:upper:]])/`) or backreferences fall back to `fancy-regex` with explicit compiled size and backtracking limits.
 
+Because Rust's regex engines always operate on UTF-8, `\w` matches Unicode word characters even without `/u`, `$` without `/m` matches only end-of-string (not before a trailing `\n`), and `separator` is inserted literally without `$1` capture expansion.
+
 ## Resource limits
 
-`Limits` bounds memory and CPU use for untrusted inputs and custom patterns:
+`Limits` bounds raw input length before transliteration and regex replacement, regex compilation and backtracking cost, rule count, and `FileRuleProvider` file reads. Note that transliteration and multi-character separators can expand the output beyond `max_input_bytes`, and `FileRuleProvider` follows symlinks inside its configured directory (point it only at a trusted rules directory):
 
 | Limit | Builder method | Default | Error when exceeded |
 | --- | --- | --- | --- |

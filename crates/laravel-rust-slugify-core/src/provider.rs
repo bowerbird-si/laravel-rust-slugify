@@ -78,7 +78,8 @@ impl RuleProvider for DefaultRuleProvider {
 ///
 /// Unlike PHP's `FileRuleProvider`, this provider validates that ruleset names cannot traverse
 /// outside the configured directory (rejecting `/`, `\`, `..`, and NUL bytes) and bounds both
-/// file size and rule count via [`Limits`].
+/// file size and rule count via [`Limits`]. Because standard file opens follow symlinks inside
+/// the configured directory, point `FileRuleProvider` only at a trusted rules directory.
 ///
 /// PHP equivalent: `Cocur\Slugify\RuleProvider\FileRuleProvider`.
 #[derive(Debug, Clone)]

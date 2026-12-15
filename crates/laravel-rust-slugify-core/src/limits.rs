@@ -20,6 +20,10 @@ pub const DEFAULT_MAX_RULE_FILE_BYTES: u64 = 2_097_152;
 
 /// Resource limits enforced by [`crate::Slugify`] and [`crate::FileRuleProvider`].
 ///
+/// `max_input_bytes` bounds the raw input string length before transliteration and regular
+/// expression replacement; transliteration and multi-character separators may expand the returned
+/// slug beyond `max_input_bytes`.
+///
 /// Construct with [`Limits::default`] (or [`Limits::new`]) and adjust individual bounds with the
 /// builder methods.
 ///

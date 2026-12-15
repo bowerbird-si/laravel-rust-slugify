@@ -17,6 +17,10 @@ pub(crate) fn strip_tags(input: &str) -> String {
     let mut i = 0;
 
     while i < len {
+        if bytes[i] == 0 {
+            i += 1;
+            continue;
+        }
         if bytes[i] != b'<' {
             out.push(bytes[i]);
             i += 1;
@@ -102,7 +106,9 @@ pub(crate) fn strip_tags(input: &str) -> String {
                 quote = b;
                 i += 1;
             } else if b == b'<' {
-                depth += 1;
+                if i + 1 < len && !is_php_whitespace(bytes[i + 1]) {
+                    depth += 1;
+                }
                 i += 1;
             } else if b == b'>' {
                 depth -= 1;
@@ -153,6 +159,11 @@ mod tests {
         assert_eq!(strip_tags("a<b<c>>d"), "ad");
         assert_eq!(strip_tags("a<<b>c"), "a");
         assert_eq!(strip_tags("a<b<c>d>e"), "ae");
+        assert_eq!(strip_tags("a<b< c>d"), "ad");
+        assert_eq!(strip_tags("a<b<<c>>>d"), "ad");
+        assert_eq!(strip_tags("hello\0world"), "helloworld");
+        assert_eq!(strip_tags("a<b>\0c</b>d"), "acd");
+        assert_eq!(strip_tags("a<\0b>c"), "ac");
         assert_eq!(strip_tags("a <"), "a ");
         assert_eq!(strip_tags("a < "), "a < ");
         assert_eq!(strip_tags("Hello <\tfoo> World"), "Hello <\tfoo> World");

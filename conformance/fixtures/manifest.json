@@ -11,8 +11,8 @@
         "custom_rules.json": 12,
         "default.json": 40,
         "laravel.json": 5,
-        "options.json": 34,
+        "options.json": 37,
         "rulesets.json": 51
     },
-    "total_cases": 142
+    "total_cases": 145
 }

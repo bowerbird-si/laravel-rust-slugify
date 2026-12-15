@@ -1,5 +1,5 @@
 tagline = "Rust port of cocur/slugify: multilingual URL slug generator with 41 language rulesets and custom rules."
-lead = "Generates URL-safe slugs matching cocur/slugify v4.8.0 across all 41 built-in language rulesets, custom single-pass transliteration rules, file-backed providers, bounded regex and input limits, and Laravel for Rust service provider and facade integration. Verified against 142 PHP-generated fixtures."
+lead = "Generates URL-safe slugs matching cocur/slugify v4.8.0 across all 41 built-in language rulesets, custom single-pass transliteration rules, file-backed providers, bounded input and regex limits, and Laravel for Rust service provider and facade integration. Verified against 145 PHP-generated fixtures."
 install = "cargo add --git https://github.com/bowerbird-si/laravel-rust-slugify laravel-rust-slugify"
 
 [[feature]]
@@ -11,12 +11,12 @@ title = "Single-pass transliteration"
 text = "Matches PHP strtr leftmost-longest semantics in linear time with a cached Aho-Corasick automaton, supporting multi-character rules and custom overrides."
 
 [[feature]]
-title = "Full option and regex parity"
-text = "Supports separator, regexp (including PCRE delimiters, flags, and lookarounds), lowercase, lowercase_after_regexp, trim (complete separators), strip_tags, and per-call ruleset overrides."
+title = "Options and bounded PCRE patterns"
+text = "Supports separator, regexp (PCRE delimiters, i/m/s/x/u modifiers, and bounded lookarounds), lowercase, lowercase_after_regexp, complete-separator trim, strip_tags, and per-call ruleset overrides."
 
 [[feature]]
 title = "Bounded input and regex cost"
-text = "Enforces configurable Limits on input length, pattern length, compiled regex size, lookaround backtrack steps, rule counts, and FileRuleProvider paths."
+text = "Enforces configurable Limits on raw input length, pattern length, compiled regex size, lookaround backtrack steps, rule counts, and FileRuleProvider rule file reads."
 
 [[feature]]
 title = "Framework-free core crate"

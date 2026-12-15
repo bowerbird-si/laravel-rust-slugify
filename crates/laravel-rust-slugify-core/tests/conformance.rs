@@ -74,6 +74,9 @@ fn parse_ctor_options(value: Option<&Value>) -> SlugifyOptions {
             .collect();
         opts = opts.rulesets(names);
     }
+    if let Some(s) = obj.get("ruleset").and_then(Value::as_str) {
+        opts = opts.ruleset(s);
+    }
     opts
 }
 

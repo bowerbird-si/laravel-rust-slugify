@@ -66,7 +66,7 @@ fn closing_delimiter(open: char) -> char {
 const fn is_regex_meta(ch: char) -> bool {
     matches!(
         ch,
-        '|' | '.' | '+' | '*' | '?' | '^' | '$' | '(' | ')' | '[' | ']' | '{' | '}' | '\\'
+        '|' | '.' | '+' | '*' | '?' | '^' | '$' | '(' | ')' | '[' | ']' | '{' | '}' | '\\' | '#'
     )
 }
 
@@ -294,6 +294,10 @@ mod tests {
         // Escaped metacharacter delimiter preserves its backslash so `\|` stays literal `|`.
         let pipe = CompiledRegexp::compile(r"|a\|b|", &limits).unwrap();
         assert_eq!(pipe.replace_all("a|b a b", "-").unwrap(), "- a b");
+
+        // Escaped `#` under `x` modifier stays literal `#` instead of starting an extended comment.
+        let hash_x = CompiledRegexp::compile(r"#a\#b#x", &limits).unwrap();
+        assert_eq!(hash_x.replace_all("a#b a b", "-").unwrap(), "- a b");
     }
 
     #[test]
