@@ -3,8 +3,8 @@ name = "laravel-rust-slugify"
 description = "Rust port of cocur/slugify: multilingual URL slug generator with language rulesets and custom rules. Community package, not affiliated with Laravel."
 documentation = "https://docs.rs/laravel-rust-slugify"
 readme = "README.md"
-keywords = ["laravel", "slugify", "cocur"]
-categories = ["web-programming"]
+keywords = ["laravel", "slugify", "slug", "transliteration", "cocur"]
+categories = ["text-processing", "web-programming"]
 include = ["src/**", "examples/**", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
 version.workspace = true
 edition.workspace = true
@@ -15,6 +15,14 @@ homepage.workspace = true
 authors.workspace = true
 
 [dependencies]
+laravel-rust.workspace = true
+laravel-rust-slugify-core = { version = "0.1.0", path = "../laravel-rust-slugify-core" }
+thiserror.workspace = true
+
+[dev-dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json.workspace = true
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 
 [lints]
 workspace = true

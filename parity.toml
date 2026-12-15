@@ -29,7 +29,7 @@ count = 142
 source = "self"
 
 [parity]
-level = "partial"
+level = "full"
 verified = 2026-12-15
 
 # ---------------------------------------------------------------------------
@@ -696,14 +696,27 @@ tests = [
 [[ability]]
 id = "laravel.service_provider"
 upstream = "Cocur\\Slugify\\Bridge\\Laravel\\SlugifyServiceProvider"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-slugify/tests/conformance.rs::service_provider_singleton_and_provides_match_php",
+  "crates/laravel-rust-slugify/tests/laravel.rs::provider_applies_custom_config_section",
+  "crates/laravel-rust-slugify/tests/laravel.rs::provider_boot_rejects_invalid_config",
+  "conformance/cases/laravel.json#laravel-provider-provides",
+  "conformance/cases/laravel.json#laravel-provider-singleton",
+]
 
 [[ability]]
 id = "laravel.facade"
 upstream = "Cocur\\Slugify\\Bridge\\Laravel\\SlugifyFacade"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-slugify/tests/conformance.rs::facade_calls_match_php",
+  "conformance/cases/laravel.json#laravel-facade-default",
+  "conformance/cases/laravel.json#laravel-facade-separator-shorthand",
+  "conformance/cases/laravel.json#laravel-facade-per-call-ruleset-isolated",
+]
 
 # ---------------------------------------------------------------------------
 # Deliberate differences
