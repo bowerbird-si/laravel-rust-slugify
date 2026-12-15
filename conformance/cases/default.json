@@ -1,0 +1,210 @@
+{
+    "cases": [
+        {
+            "id": "default-empty",
+            "fn": "slugify",
+            "input": ""
+        },
+        {
+            "id": "default-whitespace-only",
+            "fn": "slugify",
+            "input": "   \t\n  "
+        },
+        {
+            "id": "default-spaces-a-b",
+            "fn": "slugify",
+            "input": " a  b "
+        },
+        {
+            "id": "default-hello",
+            "fn": "slugify",
+            "input": "Hello"
+        },
+        {
+            "id": "default-hello-world",
+            "fn": "slugify",
+            "input": "Hello World"
+        },
+        {
+            "id": "default-russian-hello",
+            "fn": "slugify",
+            "input": "Привет мир"
+        },
+        {
+            "id": "default-ukrainian-hello",
+            "fn": "slugify",
+            "input": "Привіт світ"
+        },
+        {
+            "id": "default-colon-punctuation",
+            "fn": "slugify",
+            "input": "Hello: World"
+        },
+        {
+            "id": "default-mixed-symbols",
+            "fn": "slugify",
+            "input": "H+e#l1l--o/W§o r.l:d)"
+        },
+        {
+            "id": "default-leading-colon",
+            "fn": "slugify",
+            "input": ": World"
+        },
+        {
+            "id": "default-trailing-exclamation",
+            "fn": "slugify",
+            "input": "Hello World!"
+        },
+        {
+            "id": "default-german-umlauts",
+            "fn": "slugify",
+            "input": "Ä ä Ö ö Ü ü ẞ ß"
+        },
+        {
+            "id": "default-acute-grave-tilde",
+            "fn": "slugify",
+            "input": "Á À á à É È é è Ó Ò ó ò Ñ ñ Ú Ù ú ù"
+        },
+        {
+            "id": "default-circumflex",
+            "fn": "slugify",
+            "input": "Â â Ê ê Ô ô Û û"
+        },
+        {
+            "id": "default-circumflex-digit",
+            "fn": "slugify",
+            "input": "Â â Ê ê Ô ô Û 1"
+        },
+        {
+            "id": "default-super-sub-digits-at",
+            "fn": "slugify",
+            "input": "°¹²³⁴⁵⁶⁷⁸⁹@₀₁₂₃₄₅₆₇₈₉"
+        },
+        {
+            "id": "default-nordic-mixed",
+            "fn": "slugify",
+            "input": "Mórë thån wørds"
+        },
+        {
+            "id": "default-ukrainian-yi-ge",
+            "fn": "slugify",
+            "input": "Блоґ їжачка"
+        },
+        {
+            "id": "default-russian-soft-sign",
+            "fn": "slugify",
+            "input": "фильм"
+        },
+        {
+            "id": "default-russian-drama",
+            "fn": "slugify",
+            "input": "драма"
+        },
+        {
+            "id": "default-greek-diphthongs",
+            "fn": "slugify",
+            "input": "Ύπαρξη Αυτής η Σκουληκομυρμηγκότρυπα"
+        },
+        {
+            "id": "default-french-ligature",
+            "fn": "slugify",
+            "input": "Français Œuf où à"
+        },
+        {
+            "id": "default-arabic-sentence",
+            "fn": "slugify",
+            "input": "هذه هي اللغة العربية"
+        },
+        {
+            "id": "default-arabic-hello",
+            "fn": "slugify",
+            "input": "مرحبا العالم"
+        },
+        {
+            "id": "default-dutch-een-jaar",
+            "fn": "slugify",
+            "input": "Één jaar"
+        },
+        {
+            "id": "default-dutch-ij-diacritics",
+            "fn": "slugify",
+            "input": "Coördinatie bij één café in België"
+        },
+        {
+            "id": "default-vietnamese-phrase",
+            "fn": "slugify",
+            "input": "tiếng việt rất khó"
+        },
+        {
+            "id": "default-vietnamese-name",
+            "fn": "slugify",
+            "input": "Nguyễn Đăng Khoa"
+        },
+        {
+            "id": "default-burmese-sentence",
+            "fn": "slugify",
+            "input": "နှစ်သစ်ကူးတွင် သတ္တဝါတွေ စိတ်ချမ်းသာ ကိုယ်ကျန်းမာ၍ ကောင်းခြင်း အနန္တနှင့် ပြည့်စုံကြပါစေ"
+        },
+        {
+            "id": "default-polish-pangram-1",
+            "fn": "slugify",
+            "input": "Zażółć żółcią gęślą jaźń"
+        },
+        {
+            "id": "default-polish-pangram-2",
+            "fn": "slugify",
+            "input": "Mężny bądź chroń pułk twój i sześć flag"
+        },
+        {
+            "id": "default-georgian-numbers",
+            "fn": "slugify",
+            "input": "ერთი ორი სამი ოთხი ხუთი"
+        },
+        {
+            "id": "default-hindi-sample",
+            "fn": "slugify",
+            "input": "अ ऒ न द"
+        },
+        {
+            "id": "default-norwegian-vowels",
+            "fn": "slugify",
+            "input": "Æ Ø Å æ ø å"
+        },
+        {
+            "id": "default-croatian-letters",
+            "fn": "slugify",
+            "input": "Č Ć Ž Š Đ č ć ž š đ"
+        },
+        {
+            "id": "default-lithuanian-letters",
+            "fn": "slugify",
+            "input": "Ą Č Ę Ė Į Š Ų Ū Ž ą č ę ė į š ų ū ž"
+        },
+        {
+            "id": "default-yiddish-sentence",
+            "fn": "slugify",
+            "input": "יאַן אַ טאָן יאָ אי רבֿ גיב דו האַװ האַוו יױרן יוירן אַזױ אַזוי יום־כּיפּור חנוכּה יײַכל מײַן בלײך ניי יע ייִדיש פֿליִען צוך סם פ קץ תּורת־אמת"
+        },
+        {
+            "id": "default-long-umlauts-1000x",
+            "fn": "slugify",
+            "input": "Übergrößenträger",
+            "input_repeat": 1000,
+            "hash_output": true
+        },
+        {
+            "id": "default-long-emoji-5000x",
+            "fn": "slugify",
+            "input": "my🎉",
+            "input_repeat": 5000,
+            "hash_output": true
+        },
+        {
+            "id": "default-long-flag-emoji-5000x",
+            "fn": "slugify",
+            "input": "hi🇦🇹",
+            "input_repeat": 5000,
+            "hash_output": true
+        }
+    ]
+}

@@ -1,13 +1,16 @@
 {
     "name": "bowerbird-si/laravel-rust-slugify-conformance",
-    "description": "The PHP oracle for laravel-rust-slugify's conformance fixtures.",
+    "description": "Pinned PHP oracle for laravel-rust-slugify conformance fixtures.",
     "type": "project",
     "license": "MIT",
     "require": {
         "php": "^8.4",
-        "cocur/slugify": "v4.8.0"
+        "cocur/slugify": "4.8.0",
+        "illuminate/container": "^13.0",
+        "illuminate/support": "^13.0"
     },
     "config": {
-        "sort-packages": true
+        "sort-packages": true,
+        "allow-plugins": {}
     }
 }

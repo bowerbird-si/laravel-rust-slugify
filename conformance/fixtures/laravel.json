@@ -1,0 +1,84 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "cocur/slugify": "v4.8.0",
+            "illuminate/container": "v13.46.0",
+            "illuminate/support": "v13.46.0"
+        }
+    },
+    "group": "laravel",
+    "cases": [
+        {
+            "id": "laravel-provider-provides",
+            "in": {
+                "id": "laravel-provider-provides",
+                "fn": "laravel",
+                "action": "provides"
+            },
+            "out": {
+                "provides": [
+                    "slugify"
+                ]
+            }
+        },
+        {
+            "id": "laravel-provider-singleton",
+            "in": {
+                "id": "laravel-provider-singleton",
+                "fn": "laravel",
+                "action": "singleton",
+                "input": "Welcome to the Homepage!"
+            },
+            "out": {
+                "same_instance": true,
+                "slug": "welcome-to-the-homepage"
+            }
+        },
+        {
+            "id": "laravel-facade-default",
+            "in": {
+                "id": "laravel-facade-default",
+                "fn": "laravel",
+                "action": "facade",
+                "input": "Welcome to the Homepage!"
+            },
+            "out": {
+                "slug": "welcome-to-the-homepage"
+            }
+        },
+        {
+            "id": "laravel-facade-separator-shorthand",
+            "in": {
+                "id": "laravel-facade-separator-shorthand",
+                "fn": "laravel",
+                "action": "facade",
+                "input": "Hällo Wörld",
+                "call_options": "_"
+            },
+            "out": {
+                "slug": "haello_woerld"
+            }
+        },
+        {
+            "id": "laravel-facade-per-call-ruleset-isolated",
+            "in": {
+                "id": "laravel-facade-per-call-ruleset-isolated",
+                "fn": "laravel",
+                "action": "facade",
+                "input": "für",
+                "call_options": {
+                    "ruleset": "turkish"
+                },
+                "follow_up": {
+                    "input": "für"
+                }
+            },
+            "out": {
+                "slug": "fur",
+                "follow_up_slug": "fuer"
+            }
+        }
+    ]
+}

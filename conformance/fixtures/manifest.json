@@ -1,0 +1,18 @@
+{
+    "format_version": 1,
+    "generator": "conformance/php/generate.php",
+    "php": "8.5.12",
+    "packages": {
+        "cocur/slugify": "v4.8.0",
+        "illuminate/container": "v13.46.0",
+        "illuminate/support": "v13.46.0"
+    },
+    "files": {
+        "custom_rules.json": 12,
+        "default.json": 40,
+        "laravel.json": 5,
+        "options.json": 34,
+        "rulesets.json": 51
+    },
+    "total_cases": 142
+}

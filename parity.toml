@@ -5,17 +5,19 @@ schema = 1
 [upstream]
 package = "cocur/slugify"
 version = "4.8.0"
-commit = "63c4ca114ad5369422c9ca7b1db1cf337f2166e5"     # the full commit SHA of that release
+commit = "63c4ca114ad5369422c9ca7b1db1cf337f2166e5"
 license = "MIT"
 url = "https://github.com/cocur/slugify"
 
 [environment]
 # The normative PHP environment, pinned by digest. Fixtures generated elsewhere are not committed.
-image = "dunglas/frankenphp:1.13.1-php8.4-bookworm@sha256:433c1d21d37e256069cd65fbb475cc0d2f75240e49a20584712bbe155b033814"
-php = "8.4"
+image = "dunglas/frankenphp:1.13.1-php8.5-bookworm@sha256:0e36938ef0ec00d872c1cbadecf3fdcea15e445b9d86e0f2fc8ab07ed17686de"
+php = "8.5"
 
 [environment.packages]
 "cocur/slugify" = "v4.8.0"
+"illuminate/container" = "v13.46.0"
+"illuminate/support" = "v13.46.0"
 
 [regenerate]
 setup = "install-php-extensions @composer >/dev/null"
@@ -23,19 +25,707 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 0
+count = 142
 source = "self"
 
 [parity]
 level = "partial"
 verified = 2026-12-15
 
-# One row per upstream ability, all `planned` at first. Mark at least one row core = true.
-# A covered ability names specific tests or cases, for example:
-# tests = ["tests/limit.rs::multibyte_ellipsis", "conformance/cases/str.json#limit-multibyte"]
-# See the php-parity skill.
+# ---------------------------------------------------------------------------
+# Core API (cocur/slugify v4.8.0)
+# ---------------------------------------------------------------------------
+
 [[ability]]
-id = "example"
-upstream = "Replace with the first ability of cocur/slugify"
+id = "slugify.construct"
+upstream = "Slugify::__construct(array $options = [], ?RuleProviderInterface $provider = null)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::default_fixtures_match_php",
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::custom_rules_fixtures_match_php",
+  "conformance/cases/default.json#default-hello-world",
+  "conformance/cases/custom_rules.json#provider-file-loads-single-json",
+]
+
+[[ability]]
+id = "slugify.create"
+upstream = "Slugify::create(array $options = [])"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::options_fixtures_match_php",
+  "conformance/cases/options.json#option-create-static-factory",
+]
+
+[[ability]]
+id = "slugify.slugify"
+upstream = "Slugify::slugify(string $string, array|string|null $options = null)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::default_fixtures_match_php",
+  "crates/laravel-rust-slugify-core/tests/behavior.rs::slugify_is_send_and_sync_and_implements_trait",
+  "conformance/cases/default.json#default-hello-world",
+  "conformance/cases/default.json#default-empty",
+]
+
+[[ability]]
+id = "slugify.slugify.separator_arg"
+upstream = "Slugify::slugify(string $string, string $separator)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::options_fixtures_match_php",
+  "conformance/cases/options.json#option-separator-string-arg-overrides-ctor",
+]
+
+[[ability]]
+id = "slugify.slugify.options_override"
+upstream = "Slugify::slugify(string $string, array $options)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::options_fixtures_match_php",
+  "conformance/cases/options.json#option-separator-options-array-plus",
+  "conformance/cases/options.json#option-lowercase-false-call",
+]
+
+[[ability]]
+id = "slugify.slugify.ruleset_override"
+upstream = "Slugify::slugify(string $string, ['ruleset' => $name])"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-per-call-override-does-not-mutate",
+  "conformance/cases/rulesets.json#ruleset-unknown-per-call",
+]
+
+[[ability]]
+id = "slugify.add_rule"
+upstream = "Slugify::addRule(string $character, string $replacement)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::custom_rules_fixtures_match_php",
+  "conformance/cases/custom_rules.json#custom-add-rule-single",
+  "conformance/cases/custom_rules.json#custom-add-rule-overrides-builtin",
+]
+
+[[ability]]
+id = "slugify.add_rules"
+upstream = "Slugify::addRules(array $rules)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::custom_rules_fixtures_match_php",
+  "conformance/cases/custom_rules.json#custom-add-rules-multiple",
+  "conformance/cases/custom_rules.json#custom-strtr-longest-match-first",
+  "conformance/cases/custom_rules.json#custom-strtr-single-pass-non-recursive",
+]
+
+[[ability]]
+id = "slugify.activate_ruleset"
+upstream = "Slugify::activateRuleSet(string $ruleSet)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-precedence-activate-turkish-overrides-german",
+  "conformance/cases/rulesets.json#ruleset-unknown-activate",
+]
+
+[[ability]]
+id = "slugify.const.lowercase_numbers_dashes"
+upstream = "Slugify::LOWERCASE_NUMBERS_DASHES"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::custom_rules_fixtures_match_php",
+  "conformance/cases/custom_rules.json#provider-default-meta-counts-and-const",
+]
+
+# ---------------------------------------------------------------------------
+# Options and defaults
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "slugify.option.separator"
+upstream = "options['separator'] (default '-')"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::options_fixtures_match_php",
+  "conformance/cases/options.json#option-separator-ctor-double-underscore",
+  "conformance/cases/options.json#option-separator-empty",
+  "conformance/cases/options.json#option-separator-dots",
+]
+
+[[ability]]
+id = "slugify.option.regexp"
+upstream = "options['regexp'] (default '/[^A-Za-z0-9]+/')"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::options_fixtures_match_php",
+  "crates/laravel-rust-slugify-core/tests/behavior.rs::rejects_invalid_pcre_regexp_patterns",
+  "conformance/cases/options.json#option-regexp-preserve-dots-ctor",
+  "conformance/cases/options.json#option-regexp-tilde-delimiter-and-i-flag",
+  "conformance/cases/options.json#option-regexp-unicode-flag",
+]
+
+[[ability]]
+id = "slugify.option.lowercase"
+upstream = "options['lowercase'] (default true)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::options_fixtures_match_php",
+  "conformance/cases/options.json#option-lowercase-false-ctor",
+  "conformance/cases/options.json#option-lowercase-false-unicode-translit",
+]
+
+[[ability]]
+id = "slugify.option.lowercase_after_regexp"
+upstream = "options['lowercase_after_regexp'] (default false)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::options_fixtures_match_php",
+  "conformance/cases/options.json#option-lowercase-after-regexp-false-lookaround",
+  "conformance/cases/options.json#option-lowercase-after-regexp-true-lookaround",
+  "conformance/cases/options.json#option-lowercase-after-regexp-true-uppercase-separator-trim",
+]
+
+[[ability]]
+id = "slugify.option.trim"
+upstream = "options['trim'] (default true, trims complete separator sequences)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::options_fixtures_match_php",
+  "conformance/cases/options.json#option-trim-complete-separator-wrapped",
+  "conformance/cases/options.json#option-trim-complete-separator-overlapping-aba",
+  "conformance/cases/options.json#option-trim-false-multi-char",
+]
+
+[[ability]]
+id = "slugify.option.strip_tags"
+upstream = "options['strip_tags'] (default false)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::options_fixtures_match_php",
+  "conformance/cases/options.json#option-strip-tags-true-html-and-comment",
+  "conformance/cases/options.json#option-strip-tags-true-unclosed-tag",
+  "conformance/cases/options.json#option-strip-tags-true-php-tag-and-comment-gt",
+]
+
+[[ability]]
+id = "slugify.option.rulesets"
+upstream = "options['rulesets'] (21 default language rulesets in precedence order)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-precedence-default-german-over-turkish",
+  "conformance/cases/rulesets.json#ruleset-precedence-ctor-order-turkish-last",
+  "conformance/cases/rulesets.json#ruleset-empty-list-no-transliteration",
+]
+
+# ---------------------------------------------------------------------------
+# Rule providers
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "rule_provider.interface"
+upstream = "RuleProviderInterface::getRules(string $ruleset)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/behavior.rs::memory_rule_provider_works_with_slugify",
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::custom_rules_fixtures_match_php",
+  "conformance/cases/custom_rules.json#provider-file-loads-single-json",
+]
+
+[[ability]]
+id = "rule_provider.default"
+upstream = "DefaultRuleProvider::getRules(string $ruleset)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::custom_rules_fixtures_match_php",
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/custom_rules.json#provider-default-meta-counts-and-const",
+  "conformance/cases/rulesets.json#ruleset-unknown-provider",
+]
+
+[[ability]]
+id = "rule_provider.file"
+upstream = "FileRuleProvider::getRules(string $ruleset)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::custom_rules_fixtures_match_php",
+  "crates/laravel-rust-slugify-core/tests/behavior.rs::file_rule_provider_rejects_traversal_and_oversized_and_malformed_files",
+  "conformance/cases/custom_rules.json#provider-file-loads-single-json",
+  "conformance/cases/custom_rules.json#provider-file-activates-multiple-json",
+  "conformance/cases/custom_rules.json#provider-file-per-call-ruleset",
+]
+
+# ---------------------------------------------------------------------------
+# Built-in language rulesets (all 41 in Resources/rules/*.json)
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "ruleset.arabic"
+upstream = "Resources/rules/arabic.json"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-arabic",
+]
+
+[[ability]]
+id = "ruleset.armenian"
+upstream = "Resources/rules/armenian.json"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-armenian",
+]
+
+[[ability]]
+id = "ruleset.austrian"
+upstream = "Resources/rules/austrian.json"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-austrian",
+]
+
+[[ability]]
+id = "ruleset.azerbaijani"
+upstream = "Resources/rules/azerbaijani.json"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-azerbaijani",
+]
+
+[[ability]]
+id = "ruleset.bulgarian"
+upstream = "Resources/rules/bulgarian.json"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-bulgarian",
+]
+
+[[ability]]
+id = "ruleset.burmese"
+upstream = "Resources/rules/burmese.json"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-burmese",
+]
+
+[[ability]]
+id = "ruleset.chinese"
+upstream = "Resources/rules/chinese.json"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-chinese",
+]
+
+[[ability]]
+id = "ruleset.croatian"
+upstream = "Resources/rules/croatian.json"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-croatian",
+]
+
+[[ability]]
+id = "ruleset.custom-fonts"
+upstream = "Resources/rules/custom-fonts.json"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-custom-fonts",
+]
+
+[[ability]]
+id = "ruleset.czech"
+upstream = "Resources/rules/czech.json"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-czech",
+]
+
+[[ability]]
+id = "ruleset.danish"
+upstream = "Resources/rules/danish.json"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-danish",
+]
+
+[[ability]]
+id = "ruleset.default"
+upstream = "Resources/rules/default.json"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-default",
+  "conformance/cases/default.json#default-dutch-een-jaar",
+]
+
+[[ability]]
+id = "ruleset.esperanto"
+upstream = "Resources/rules/esperanto.json"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-esperanto",
+]
+
+[[ability]]
+id = "ruleset.estonian"
+upstream = "Resources/rules/estonian.json"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-estonian",
+]
+
+[[ability]]
+id = "ruleset.finnish"
+upstream = "Resources/rules/finnish.json"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-finnish",
+]
+
+[[ability]]
+id = "ruleset.french"
+upstream = "Resources/rules/french.json"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-french",
+]
+
+[[ability]]
+id = "ruleset.georgian"
+upstream = "Resources/rules/georgian.json"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-georgian",
+]
+
+[[ability]]
+id = "ruleset.german"
+upstream = "Resources/rules/german.json"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-german",
+]
+
+[[ability]]
+id = "ruleset.greek"
+upstream = "Resources/rules/greek.json"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-greek",
+]
+
+[[ability]]
+id = "ruleset.gujarati"
+upstream = "Resources/rules/gujarati.json"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-gujarati",
+]
+
+[[ability]]
+id = "ruleset.hindi"
+upstream = "Resources/rules/hindi.json"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-hindi",
+]
+
+[[ability]]
+id = "ruleset.hungarian"
+upstream = "Resources/rules/hungarian.json"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-hungarian",
+]
+
+[[ability]]
+id = "ruleset.italian"
+upstream = "Resources/rules/italian.json"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-italian",
+]
+
+[[ability]]
+id = "ruleset.korean"
+upstream = "Resources/rules/korean.json"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-korean",
+]
+
+[[ability]]
+id = "ruleset.latvian"
+upstream = "Resources/rules/latvian.json"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-latvian",
+]
+
+[[ability]]
+id = "ruleset.lithuanian"
+upstream = "Resources/rules/lithuanian.json"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-lithuanian",
+]
+
+[[ability]]
+id = "ruleset.macedonian"
+upstream = "Resources/rules/macedonian.json"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-macedonian",
+]
+
+[[ability]]
+id = "ruleset.norwegian"
+upstream = "Resources/rules/norwegian.json"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-norwegian",
+]
+
+[[ability]]
+id = "ruleset.persian"
+upstream = "Resources/rules/persian.json"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-persian",
+]
+
+[[ability]]
+id = "ruleset.polish"
+upstream = "Resources/rules/polish.json"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-polish",
+]
+
+[[ability]]
+id = "ruleset.portuguese-brazil"
+upstream = "Resources/rules/portuguese-brazil.json"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-portuguese-brazil",
+]
+
+[[ability]]
+id = "ruleset.romanian"
+upstream = "Resources/rules/romanian.json"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-romanian",
+]
+
+[[ability]]
+id = "ruleset.russian"
+upstream = "Resources/rules/russian.json"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-russian",
+]
+
+[[ability]]
+id = "ruleset.serbian"
+upstream = "Resources/rules/serbian.json"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-serbian",
+]
+
+[[ability]]
+id = "ruleset.slovak"
+upstream = "Resources/rules/slovak.json"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-slovak",
+]
+
+[[ability]]
+id = "ruleset.swedish"
+upstream = "Resources/rules/swedish.json"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-swedish",
+]
+
+[[ability]]
+id = "ruleset.turkish"
+upstream = "Resources/rules/turkish.json"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-turkish",
+]
+
+[[ability]]
+id = "ruleset.turkmen"
+upstream = "Resources/rules/turkmen.json"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-turkmen",
+]
+
+[[ability]]
+id = "ruleset.ukrainian"
+upstream = "Resources/rules/ukrainian.json"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-ukrainian",
+]
+
+[[ability]]
+id = "ruleset.vietnamese"
+upstream = "Resources/rules/vietnamese.json"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-vietnamese",
+]
+
+[[ability]]
+id = "ruleset.yiddish"
+upstream = "Resources/rules/yiddish.json"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-slugify-core/tests/conformance.rs::rulesets_fixtures_match_php",
+  "conformance/cases/rulesets.json#ruleset-yiddish",
+]
+
+# ---------------------------------------------------------------------------
+# Laravel bridge (Cocur\Slugify\Bridge\Laravel)
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "laravel.service_provider"
+upstream = "Cocur\\Slugify\\Bridge\\Laravel\\SlugifyServiceProvider"
 status = "planned"
 core = true
+
+[[ability]]
+id = "laravel.facade"
+upstream = "Cocur\\Slugify\\Bridge\\Laravel\\SlugifyFacade"
+status = "planned"
+core = true
+
+# ---------------------------------------------------------------------------
+# Deliberate differences
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "slugify.bounds"
+upstream = "Unbounded input/regex execution and unvalidated FileRuleProvider paths"
+status = "diverged"
+core = false
+reason = "Enforces configurable Limits on input length (default 1 MiB), pattern length (4 KiB), compiled regex size (1 MiB), lookaround backtrack steps (1,000,000), active rule count (50,000), and rule file size (2 MiB), and rejects path traversal characters in FileRuleProvider ruleset names with typed SlugifyError variants."
+tests = [
+  "crates/laravel-rust-slugify-core/tests/behavior.rs::enforces_input_length_limit",
+  "crates/laravel-rust-slugify-core/tests/behavior.rs::enforces_pattern_length_and_regex_size_limits",
+  "crates/laravel-rust-slugify-core/tests/behavior.rs::enforces_backtrack_limit_on_catastrophic_lookaround_pattern",
+  "crates/laravel-rust-slugify-core/tests/behavior.rs::enforces_rule_count_limit",
+  "crates/laravel-rust-slugify-core/tests/behavior.rs::file_rule_provider_rejects_traversal_and_oversized_and_malformed_files",
+]
+
+[[ability]]
+id = "bridge.non_laravel"
+upstream = "Non-Laravel PHP bridges (Symfony, Twig, ZF2, Nette, Latte, Plum, League)"
+status = "diverged"
+core = false
+reason = "This port targets Laravel for Rust; PHP framework bridges outside Laravel do not apply in Rust, and the framework-free laravel-rust-slugify-core crate integrates directly with any Rust framework or template engine."

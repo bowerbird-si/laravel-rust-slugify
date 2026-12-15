@@ -1,0 +1,127 @@
+{
+    "cases": [
+        {
+            "id": "custom-add-rule-single",
+            "fn": "slugify",
+            "constructor_options": {
+                "rulesets": []
+            },
+            "add_rule": [["X", "y"]],
+            "input": "X"
+        },
+        {
+            "id": "custom-add-rule-example-hi",
+            "fn": "slugify",
+            "add_rule": [["i", "ey"]],
+            "input": "Hi"
+        },
+        {
+            "id": "custom-add-rule-overrides-builtin",
+            "fn": "slugify",
+            "add_rule": [["ä", "a-custom"]],
+            "input": "Hällo"
+        },
+        {
+            "id": "custom-add-rules-multiple",
+            "fn": "slugify",
+            "constructor_options": {
+                "rulesets": []
+            },
+            "add_rules": {
+                "x": "y",
+                "a": "b"
+            },
+            "input": "xa"
+        },
+        {
+            "id": "custom-strtr-longest-match-first",
+            "fn": "slugify",
+            "constructor_options": {
+                "rulesets": []
+            },
+            "add_rules": {
+                "a": "one",
+                "ab": "two",
+                "abc": "three"
+            },
+            "input": "abc ab a"
+        },
+        {
+            "id": "custom-strtr-leftmost-then-longest",
+            "fn": "slugify",
+            "constructor_options": {
+                "rulesets": []
+            },
+            "add_rules": {
+                "ab": "X",
+                "bc": "Y"
+            },
+            "input": "abc"
+        },
+        {
+            "id": "custom-strtr-single-pass-non-recursive",
+            "fn": "slugify",
+            "constructor_options": {
+                "rulesets": []
+            },
+            "add_rules": {
+                "a": "b",
+                "b": "c"
+            },
+            "input": "ab"
+        },
+        {
+            "id": "custom-activate-then-add-rule-precedence",
+            "fn": "slugify",
+            "constructor_options": {
+                "rulesets": ["default"]
+            },
+            "activate_rulesets": ["esperanto"],
+            "add_rule": [["ĉ", "ch"]],
+            "input": "serĉi ĝojo"
+        },
+        {
+            "id": "provider-file-loads-single-json",
+            "fn": "file_provider",
+            "files": {
+                "german": { "ä": "a", "ß": "ss" }
+            },
+            "constructor_options": {
+                "rulesets": ["german"]
+            },
+            "input": "Hällo Straße"
+        },
+        {
+            "id": "provider-file-activates-multiple-json",
+            "fn": "file_provider",
+            "files": {
+                "german": { "ä": "a", "ß": "ss" },
+                "austrian": { "ß": "sz" }
+            },
+            "constructor_options": {
+                "rulesets": ["german"]
+            },
+            "activate_rulesets": ["austrian"],
+            "input": "Hällo Straße"
+        },
+        {
+            "id": "provider-file-per-call-ruleset",
+            "fn": "file_provider",
+            "files": {
+                "base": { "ä": "ae" },
+                "override": { "ä": "a" }
+            },
+            "constructor_options": {
+                "rulesets": ["base"]
+            },
+            "call_options": {
+                "ruleset": "override"
+            },
+            "input": "Hällo"
+        },
+        {
+            "id": "provider-default-meta-counts-and-const",
+            "fn": "default_provider_meta"
+        }
+    ]
+}

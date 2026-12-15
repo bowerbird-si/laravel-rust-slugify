@@ -1,0 +1,40 @@
+{
+    "cases": [
+        {
+            "id": "laravel-provider-provides",
+            "fn": "laravel",
+            "action": "provides"
+        },
+        {
+            "id": "laravel-provider-singleton",
+            "fn": "laravel",
+            "action": "singleton",
+            "input": "Welcome to the Homepage!"
+        },
+        {
+            "id": "laravel-facade-default",
+            "fn": "laravel",
+            "action": "facade",
+            "input": "Welcome to the Homepage!"
+        },
+        {
+            "id": "laravel-facade-separator-shorthand",
+            "fn": "laravel",
+            "action": "facade",
+            "input": "Hällo Wörld",
+            "call_options": "_"
+        },
+        {
+            "id": "laravel-facade-per-call-ruleset-isolated",
+            "fn": "laravel",
+            "action": "facade",
+            "input": "für",
+            "call_options": {
+                "ruleset": "turkish"
+            },
+            "follow_up": {
+                "input": "für"
+            }
+        }
+    ]
+}

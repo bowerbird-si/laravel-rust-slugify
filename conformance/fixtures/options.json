@@ -1,0 +1,500 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "cocur/slugify": "v4.8.0",
+            "illuminate/container": "v13.46.0",
+            "illuminate/support": "v13.46.0"
+        }
+    },
+    "group": "options",
+    "cases": [
+        {
+            "id": "option-create-static-factory",
+            "in": {
+                "id": "option-create-static-factory",
+                "fn": "slugify",
+                "use_create": true,
+                "constructor_options": {
+                    "separator": "_"
+                },
+                "input": "Hello World!"
+            },
+            "out": {
+                "slug": "hello_world"
+            }
+        },
+        {
+            "id": "option-separator-ctor-double-underscore",
+            "in": {
+                "id": "option-separator-ctor-double-underscore",
+                "fn": "slugify",
+                "constructor_options": {
+                    "separator": "__"
+                },
+                "input": "file name"
+            },
+            "out": {
+                "slug": "file__name"
+            }
+        },
+        {
+            "id": "option-separator-string-arg-overrides-ctor",
+            "in": {
+                "id": "option-separator-string-arg-overrides-ctor",
+                "fn": "slugify",
+                "constructor_options": {
+                    "separator": "dummy"
+                },
+                "call_options": "__",
+                "input": "file name"
+            },
+            "out": {
+                "slug": "file__name"
+            }
+        },
+        {
+            "id": "option-separator-options-array-plus",
+            "in": {
+                "id": "option-separator-options-array-plus",
+                "fn": "slugify",
+                "call_options": {
+                    "separator": "+"
+                },
+                "input": "file name"
+            },
+            "out": {
+                "slug": "file+name"
+            }
+        },
+        {
+            "id": "option-separator-empty",
+            "in": {
+                "id": "option-separator-empty",
+                "fn": "slugify",
+                "call_options": {
+                    "separator": ""
+                },
+                "input": "!alpha beta!"
+            },
+            "out": {
+                "slug": "alphabeta"
+            }
+        },
+        {
+            "id": "option-separator-dots",
+            "in": {
+                "id": "option-separator-dots",
+                "fn": "slugify",
+                "call_options": {
+                    "separator": ".."
+                },
+                "input": "!alpha beta!"
+            },
+            "out": {
+                "slug": "alpha..beta"
+            }
+        },
+        {
+            "id": "option-trim-complete-separator-alpha-beta",
+            "in": {
+                "id": "option-trim-complete-separator-alpha-beta",
+                "fn": "slugify",
+                "call_options": {
+                    "separator": "ab"
+                },
+                "input": "alpha beta"
+            },
+            "out": {
+                "slug": "alphaabbeta"
+            }
+        },
+        {
+            "id": "option-trim-complete-separator-alpha-only",
+            "in": {
+                "id": "option-trim-complete-separator-alpha-only",
+                "fn": "slugify",
+                "call_options": {
+                    "separator": "ab"
+                },
+                "input": "alpha"
+            },
+            "out": {
+                "slug": "alpha"
+            }
+        },
+        {
+            "id": "option-trim-complete-separator-beta-only",
+            "in": {
+                "id": "option-trim-complete-separator-beta-only",
+                "fn": "slugify",
+                "call_options": {
+                    "separator": "ab"
+                },
+                "input": "beta"
+            },
+            "out": {
+                "slug": "beta"
+            }
+        },
+        {
+            "id": "option-trim-complete-separator-wrapped",
+            "in": {
+                "id": "option-trim-complete-separator-wrapped",
+                "fn": "slugify",
+                "call_options": {
+                    "separator": "ab"
+                },
+                "input": "!alpha beta!"
+            },
+            "out": {
+                "slug": "alphaabbeta"
+            }
+        },
+        {
+            "id": "option-trim-complete-separator-only-separators",
+            "in": {
+                "id": "option-trim-complete-separator-only-separators",
+                "fn": "slugify",
+                "call_options": {
+                    "separator": "ab"
+                },
+                "input": "!!!"
+            },
+            "out": {
+                "slug": ""
+            }
+        },
+        {
+            "id": "option-trim-complete-separator-empty-input",
+            "in": {
+                "id": "option-trim-complete-separator-empty-input",
+                "fn": "slugify",
+                "call_options": {
+                    "separator": "ab"
+                },
+                "input": ""
+            },
+            "out": {
+                "slug": ""
+            }
+        },
+        {
+            "id": "option-trim-complete-separator-overlapping-aba",
+            "in": {
+                "id": "option-trim-complete-separator-overlapping-aba",
+                "fn": "slugify",
+                "call_options": {
+                    "separator": "aba"
+                },
+                "input": "ababa"
+            },
+            "out": {
+                "slug": "ba"
+            }
+        },
+        {
+            "id": "option-trim-false-multi-char",
+            "in": {
+                "id": "option-trim-false-multi-char",
+                "fn": "slugify",
+                "call_options": {
+                    "separator": "ab",
+                    "trim": false
+                },
+                "input": "!alpha beta!"
+            },
+            "out": {
+                "slug": "abalphaabbetaab"
+            }
+        },
+        {
+            "id": "option-trim-false-trailing-space",
+            "in": {
+                "id": "option-trim-false-trailing-space",
+                "fn": "slugify",
+                "call_options": {
+                    "trim": false
+                },
+                "input": "file name "
+            },
+            "out": {
+                "slug": "file-name-"
+            }
+        },
+        {
+            "id": "option-trim-true-trailing-space",
+            "in": {
+                "id": "option-trim-true-trailing-space",
+                "fn": "slugify",
+                "call_options": {
+                    "trim": true
+                },
+                "input": "file name "
+            },
+            "out": {
+                "slug": "file-name"
+            }
+        },
+        {
+            "id": "option-lowercase-false-ctor",
+            "in": {
+                "id": "option-lowercase-false-ctor",
+                "fn": "slugify",
+                "constructor_options": {
+                    "lowercase": false
+                },
+                "input": "File Name"
+            },
+            "out": {
+                "slug": "File-Name"
+            }
+        },
+        {
+            "id": "option-lowercase-false-call",
+            "in": {
+                "id": "option-lowercase-false-call",
+                "fn": "slugify",
+                "call_options": {
+                    "lowercase": false
+                },
+                "input": "FILE NAME"
+            },
+            "out": {
+                "slug": "FILE-NAME"
+            }
+        },
+        {
+            "id": "option-lowercase-false-unicode-translit",
+            "in": {
+                "id": "option-lowercase-false-unicode-translit",
+                "fn": "slugify",
+                "constructor_options": {
+                    "lowercase": false
+                },
+                "input": "Über Große Äpfel Привет"
+            },
+            "out": {
+                "slug": "UEber-Grosse-AEpfel-Privet"
+            }
+        },
+        {
+            "id": "option-lowercase-after-regexp-false-lookaround",
+            "in": {
+                "id": "option-lowercase-after-regexp-false-lookaround",
+                "fn": "slugify",
+                "call_options": {
+                    "regexp": "/(?<=[[:^upper:]])(?=[[:upper:]])/",
+                    "lowercase": true,
+                    "lowercase_after_regexp": false,
+                    "separator": "_"
+                },
+                "input": "FooBar"
+            },
+            "out": {
+                "slug": "foobar"
+            }
+        },
+        {
+            "id": "option-lowercase-after-regexp-true-lookaround",
+            "in": {
+                "id": "option-lowercase-after-regexp-true-lookaround",
+                "fn": "slugify",
+                "call_options": {
+                    "regexp": "/(?<=[[:^upper:]])(?=[[:upper:]])/",
+                    "lowercase": true,
+                    "lowercase_after_regexp": true,
+                    "separator": "_"
+                },
+                "input": "FooBar"
+            },
+            "out": {
+                "slug": "foo_bar"
+            }
+        },
+        {
+            "id": "option-lowercase-after-regexp-true-uppercase-separator-trim",
+            "in": {
+                "id": "option-lowercase-after-regexp-true-uppercase-separator-trim",
+                "fn": "slugify",
+                "call_options": {
+                    "lowercase": true,
+                    "lowercase_after_regexp": true,
+                    "separator": "AB",
+                    "trim": true
+                },
+                "input": "!Foo Bar!"
+            },
+            "out": {
+                "slug": "abfooabbarab"
+            }
+        },
+        {
+            "id": "option-regexp-preserve-dots-ctor",
+            "in": {
+                "id": "option-regexp-preserve-dots-ctor",
+                "fn": "slugify",
+                "constructor_options": {
+                    "regexp": "/([^a-z0-9.]|-)+/"
+                },
+                "input": "File Name.tar.gz"
+            },
+            "out": {
+                "slug": "file-name.tar.gz"
+            }
+        },
+        {
+            "id": "option-regexp-preserve-parens-call",
+            "in": {
+                "id": "option-regexp-preserve-parens-call",
+                "fn": "slugify",
+                "call_options": {
+                    "regexp": "/([^a-z0-9.()]|-)+/"
+                },
+                "input": "name(1)"
+            },
+            "out": {
+                "slug": "name(1)"
+            }
+        },
+        {
+            "id": "option-regexp-tilde-delimiter-and-i-flag",
+            "in": {
+                "id": "option-regexp-tilde-delimiter-and-i-flag",
+                "fn": "slugify",
+                "call_options": {
+                    "regexp": "~[^a-z0-9]+~i",
+                    "lowercase": false
+                },
+                "input": "Hello World 123!"
+            },
+            "out": {
+                "slug": "Hello-World-123"
+            }
+        },
+        {
+            "id": "option-regexp-unicode-flag",
+            "in": {
+                "id": "option-regexp-unicode-flag",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": []
+                },
+                "call_options": {
+                    "regexp": "/[^\\p{L}\\p{N}]+/u"
+                },
+                "input": "Café & Crème 42!"
+            },
+            "out": {
+                "slug": "café-crème-42"
+            }
+        },
+        {
+            "id": "option-strip-tags-false-default",
+            "in": {
+                "id": "option-strip-tags-false-default",
+                "fn": "slugify",
+                "input": "<p>file</p><!-- foo --> <a href=\"#bar\">name</a>"
+            },
+            "out": {
+                "slug": "p-file-p-foo-a-href-bar-name-a"
+            }
+        },
+        {
+            "id": "option-strip-tags-true-html-and-comment",
+            "in": {
+                "id": "option-strip-tags-true-html-and-comment",
+                "fn": "slugify",
+                "call_options": {
+                    "strip_tags": true
+                },
+                "input": "<p>file</p><!-- foo --> <a href=\"#bar\">name</a>"
+            },
+            "out": {
+                "slug": "file-name"
+            }
+        },
+        {
+            "id": "option-strip-tags-true-unclosed-tag",
+            "in": {
+                "id": "option-strip-tags-true-unclosed-tag",
+                "fn": "slugify",
+                "call_options": {
+                    "strip_tags": true
+                },
+                "input": "<file name"
+            },
+            "out": {
+                "slug": ""
+            }
+        },
+        {
+            "id": "option-strip-tags-false-unclosed-tag",
+            "in": {
+                "id": "option-strip-tags-false-unclosed-tag",
+                "fn": "slugify",
+                "input": "<file name"
+            },
+            "out": {
+                "slug": "file-name"
+            }
+        },
+        {
+            "id": "option-strip-tags-true-math-comparison",
+            "in": {
+                "id": "option-strip-tags-true-math-comparison",
+                "fn": "slugify",
+                "call_options": {
+                    "strip_tags": true
+                },
+                "input": "a < b and c > d"
+            },
+            "out": {
+                "slug": "a-b-and-c-d"
+            }
+        },
+        {
+            "id": "option-strip-tags-true-quoted-gt-in-attr",
+            "in": {
+                "id": "option-strip-tags-true-quoted-gt-in-attr",
+                "fn": "slugify",
+                "call_options": {
+                    "strip_tags": true
+                },
+                "input": "Hello <a title=\"a > b\">link</a> World"
+            },
+            "out": {
+                "slug": "hello-link-world"
+            }
+        },
+        {
+            "id": "option-strip-tags-true-php-tag-and-comment-gt",
+            "in": {
+                "id": "option-strip-tags-true-php-tag-and-comment-gt",
+                "fn": "slugify",
+                "call_options": {
+                    "strip_tags": true
+                },
+                "input": "Hello <?php $x = 1 > 0; ?> <!-- a > b --> World"
+            },
+            "out": {
+                "slug": "hello-world"
+            }
+        },
+        {
+            "id": "option-strip-tags-true-script-keeps-text",
+            "in": {
+                "id": "option-strip-tags-true-script-keeps-text",
+                "fn": "slugify",
+                "call_options": {
+                    "strip_tags": true
+                },
+                "input": "Hello <script>alert(1)</script> World"
+            },
+            "out": {
+                "slug": "hello-alert-1-world"
+            }
+        }
+    ]
+}

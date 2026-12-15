@@ -1,0 +1,286 @@
+{
+    "cases": [
+        {
+            "id": "option-create-static-factory",
+            "fn": "slugify",
+            "use_create": true,
+            "constructor_options": {
+                "separator": "_"
+            },
+            "input": "Hello World!"
+        },
+        {
+            "id": "option-separator-ctor-double-underscore",
+            "fn": "slugify",
+            "constructor_options": {
+                "separator": "__"
+            },
+            "input": "file name"
+        },
+        {
+            "id": "option-separator-string-arg-overrides-ctor",
+            "fn": "slugify",
+            "constructor_options": {
+                "separator": "dummy"
+            },
+            "call_options": "__",
+            "input": "file name"
+        },
+        {
+            "id": "option-separator-options-array-plus",
+            "fn": "slugify",
+            "call_options": {
+                "separator": "+"
+            },
+            "input": "file name"
+        },
+        {
+            "id": "option-separator-empty",
+            "fn": "slugify",
+            "call_options": {
+                "separator": ""
+            },
+            "input": "!alpha beta!"
+        },
+        {
+            "id": "option-separator-dots",
+            "fn": "slugify",
+            "call_options": {
+                "separator": ".."
+            },
+            "input": "!alpha beta!"
+        },
+        {
+            "id": "option-trim-complete-separator-alpha-beta",
+            "fn": "slugify",
+            "call_options": {
+                "separator": "ab"
+            },
+            "input": "alpha beta"
+        },
+        {
+            "id": "option-trim-complete-separator-alpha-only",
+            "fn": "slugify",
+            "call_options": {
+                "separator": "ab"
+            },
+            "input": "alpha"
+        },
+        {
+            "id": "option-trim-complete-separator-beta-only",
+            "fn": "slugify",
+            "call_options": {
+                "separator": "ab"
+            },
+            "input": "beta"
+        },
+        {
+            "id": "option-trim-complete-separator-wrapped",
+            "fn": "slugify",
+            "call_options": {
+                "separator": "ab"
+            },
+            "input": "!alpha beta!"
+        },
+        {
+            "id": "option-trim-complete-separator-only-separators",
+            "fn": "slugify",
+            "call_options": {
+                "separator": "ab"
+            },
+            "input": "!!!"
+        },
+        {
+            "id": "option-trim-complete-separator-empty-input",
+            "fn": "slugify",
+            "call_options": {
+                "separator": "ab"
+            },
+            "input": ""
+        },
+        {
+            "id": "option-trim-complete-separator-overlapping-aba",
+            "fn": "slugify",
+            "call_options": {
+                "separator": "aba"
+            },
+            "input": "ababa"
+        },
+        {
+            "id": "option-trim-false-multi-char",
+            "fn": "slugify",
+            "call_options": {
+                "separator": "ab",
+                "trim": false
+            },
+            "input": "!alpha beta!"
+        },
+        {
+            "id": "option-trim-false-trailing-space",
+            "fn": "slugify",
+            "call_options": {
+                "trim": false
+            },
+            "input": "file name "
+        },
+        {
+            "id": "option-trim-true-trailing-space",
+            "fn": "slugify",
+            "call_options": {
+                "trim": true
+            },
+            "input": "file name "
+        },
+        {
+            "id": "option-lowercase-false-ctor",
+            "fn": "slugify",
+            "constructor_options": {
+                "lowercase": false
+            },
+            "input": "File Name"
+        },
+        {
+            "id": "option-lowercase-false-call",
+            "fn": "slugify",
+            "call_options": {
+                "lowercase": false
+            },
+            "input": "FILE NAME"
+        },
+        {
+            "id": "option-lowercase-false-unicode-translit",
+            "fn": "slugify",
+            "constructor_options": {
+                "lowercase": false
+            },
+            "input": "Über Große Äpfel Привет"
+        },
+        {
+            "id": "option-lowercase-after-regexp-false-lookaround",
+            "fn": "slugify",
+            "call_options": {
+                "regexp": "/(?<=[[:^upper:]])(?=[[:upper:]])/",
+                "lowercase": true,
+                "lowercase_after_regexp": false,
+                "separator": "_"
+            },
+            "input": "FooBar"
+        },
+        {
+            "id": "option-lowercase-after-regexp-true-lookaround",
+            "fn": "slugify",
+            "call_options": {
+                "regexp": "/(?<=[[:^upper:]])(?=[[:upper:]])/",
+                "lowercase": true,
+                "lowercase_after_regexp": true,
+                "separator": "_"
+            },
+            "input": "FooBar"
+        },
+        {
+            "id": "option-lowercase-after-regexp-true-uppercase-separator-trim",
+            "fn": "slugify",
+            "call_options": {
+                "lowercase": true,
+                "lowercase_after_regexp": true,
+                "separator": "AB",
+                "trim": true
+            },
+            "input": "!Foo Bar!"
+        },
+        {
+            "id": "option-regexp-preserve-dots-ctor",
+            "fn": "slugify",
+            "constructor_options": {
+                "regexp": "/([^a-z0-9.]|-)+/"
+            },
+            "input": "File Name.tar.gz"
+        },
+        {
+            "id": "option-regexp-preserve-parens-call",
+            "fn": "slugify",
+            "call_options": {
+                "regexp": "/([^a-z0-9.()]|-)+/"
+            },
+            "input": "name(1)"
+        },
+        {
+            "id": "option-regexp-tilde-delimiter-and-i-flag",
+            "fn": "slugify",
+            "call_options": {
+                "regexp": "~[^a-z0-9]+~i",
+                "lowercase": false
+            },
+            "input": "Hello World 123!"
+        },
+        {
+            "id": "option-regexp-unicode-flag",
+            "fn": "slugify",
+            "constructor_options": {
+                "rulesets": []
+            },
+            "call_options": {
+                "regexp": "/[^\\p{L}\\p{N}]+/u"
+            },
+            "input": "Café & Crème 42!"
+        },
+        {
+            "id": "option-strip-tags-false-default",
+            "fn": "slugify",
+            "input": "<p>file</p><!-- foo --> <a href=\"#bar\">name</a>"
+        },
+        {
+            "id": "option-strip-tags-true-html-and-comment",
+            "fn": "slugify",
+            "call_options": {
+                "strip_tags": true
+            },
+            "input": "<p>file</p><!-- foo --> <a href=\"#bar\">name</a>"
+        },
+        {
+            "id": "option-strip-tags-true-unclosed-tag",
+            "fn": "slugify",
+            "call_options": {
+                "strip_tags": true
+            },
+            "input": "<file name"
+        },
+        {
+            "id": "option-strip-tags-false-unclosed-tag",
+            "fn": "slugify",
+            "input": "<file name"
+        },
+        {
+            "id": "option-strip-tags-true-math-comparison",
+            "fn": "slugify",
+            "call_options": {
+                "strip_tags": true
+            },
+            "input": "a < b and c > d"
+        },
+        {
+            "id": "option-strip-tags-true-quoted-gt-in-attr",
+            "fn": "slugify",
+            "call_options": {
+                "strip_tags": true
+            },
+            "input": "Hello <a title=\"a > b\">link</a> World"
+        },
+        {
+            "id": "option-strip-tags-true-php-tag-and-comment-gt",
+            "fn": "slugify",
+            "call_options": {
+                "strip_tags": true
+            },
+            "input": "Hello <?php $x = 1 > 0; ?> <!-- a > b --> World"
+        },
+        {
+            "id": "option-strip-tags-true-script-keeps-text",
+            "fn": "slugify",
+            "call_options": {
+                "strip_tags": true
+            },
+            "input": "Hello <script>alert(1)</script> World"
+        }
+    ]
+}

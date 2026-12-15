@@ -1,0 +1,469 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "cocur/slugify": "v4.8.0",
+            "illuminate/container": "v13.46.0",
+            "illuminate/support": "v13.46.0"
+        }
+    },
+    "group": "default",
+    "cases": [
+        {
+            "id": "default-empty",
+            "in": {
+                "id": "default-empty",
+                "fn": "slugify",
+                "input": ""
+            },
+            "out": {
+                "slug": ""
+            }
+        },
+        {
+            "id": "default-whitespace-only",
+            "in": {
+                "id": "default-whitespace-only",
+                "fn": "slugify",
+                "input": "   \t\n  "
+            },
+            "out": {
+                "slug": ""
+            }
+        },
+        {
+            "id": "default-spaces-a-b",
+            "in": {
+                "id": "default-spaces-a-b",
+                "fn": "slugify",
+                "input": " a  b "
+            },
+            "out": {
+                "slug": "a-b"
+            }
+        },
+        {
+            "id": "default-hello",
+            "in": {
+                "id": "default-hello",
+                "fn": "slugify",
+                "input": "Hello"
+            },
+            "out": {
+                "slug": "hello"
+            }
+        },
+        {
+            "id": "default-hello-world",
+            "in": {
+                "id": "default-hello-world",
+                "fn": "slugify",
+                "input": "Hello World"
+            },
+            "out": {
+                "slug": "hello-world"
+            }
+        },
+        {
+            "id": "default-russian-hello",
+            "in": {
+                "id": "default-russian-hello",
+                "fn": "slugify",
+                "input": "Привет мир"
+            },
+            "out": {
+                "slug": "privet-mir"
+            }
+        },
+        {
+            "id": "default-ukrainian-hello",
+            "in": {
+                "id": "default-ukrainian-hello",
+                "fn": "slugify",
+                "input": "Привіт світ"
+            },
+            "out": {
+                "slug": "privit-svit"
+            }
+        },
+        {
+            "id": "default-colon-punctuation",
+            "in": {
+                "id": "default-colon-punctuation",
+                "fn": "slugify",
+                "input": "Hello: World"
+            },
+            "out": {
+                "slug": "hello-world"
+            }
+        },
+        {
+            "id": "default-mixed-symbols",
+            "in": {
+                "id": "default-mixed-symbols",
+                "fn": "slugify",
+                "input": "H+e#l1l--o/W§o r.l:d)"
+            },
+            "out": {
+                "slug": "h-e-l1l-o-w-o-r-l-d"
+            }
+        },
+        {
+            "id": "default-leading-colon",
+            "in": {
+                "id": "default-leading-colon",
+                "fn": "slugify",
+                "input": ": World"
+            },
+            "out": {
+                "slug": "world"
+            }
+        },
+        {
+            "id": "default-trailing-exclamation",
+            "in": {
+                "id": "default-trailing-exclamation",
+                "fn": "slugify",
+                "input": "Hello World!"
+            },
+            "out": {
+                "slug": "hello-world"
+            }
+        },
+        {
+            "id": "default-german-umlauts",
+            "in": {
+                "id": "default-german-umlauts",
+                "fn": "slugify",
+                "input": "Ä ä Ö ö Ü ü ẞ ß"
+            },
+            "out": {
+                "slug": "ae-ae-oe-oe-ue-ue-ss-ss"
+            }
+        },
+        {
+            "id": "default-acute-grave-tilde",
+            "in": {
+                "id": "default-acute-grave-tilde",
+                "fn": "slugify",
+                "input": "Á À á à É È é è Ó Ò ó ò Ñ ñ Ú Ù ú ù"
+            },
+            "out": {
+                "slug": "a-a-a-a-e-e-e-e-o-o-o-o-n-n-u-u-u-u"
+            }
+        },
+        {
+            "id": "default-circumflex",
+            "in": {
+                "id": "default-circumflex",
+                "fn": "slugify",
+                "input": "Â â Ê ê Ô ô Û û"
+            },
+            "out": {
+                "slug": "a-a-e-e-o-o-u-u"
+            }
+        },
+        {
+            "id": "default-circumflex-digit",
+            "in": {
+                "id": "default-circumflex-digit",
+                "fn": "slugify",
+                "input": "Â â Ê ê Ô ô Û 1"
+            },
+            "out": {
+                "slug": "a-a-e-e-o-o-u-1"
+            }
+        },
+        {
+            "id": "default-super-sub-digits-at",
+            "in": {
+                "id": "default-super-sub-digits-at",
+                "fn": "slugify",
+                "input": "°¹²³⁴⁵⁶⁷⁸⁹@₀₁₂₃₄₅₆₇₈₉"
+            },
+            "out": {
+                "slug": "0123456789at0123456789"
+            }
+        },
+        {
+            "id": "default-nordic-mixed",
+            "in": {
+                "id": "default-nordic-mixed",
+                "fn": "slugify",
+                "input": "Mórë thån wørds"
+            },
+            "out": {
+                "slug": "more-thaan-woerds"
+            }
+        },
+        {
+            "id": "default-ukrainian-yi-ge",
+            "in": {
+                "id": "default-ukrainian-yi-ge",
+                "fn": "slugify",
+                "input": "Блоґ їжачка"
+            },
+            "out": {
+                "slug": "blog-jizhachka"
+            }
+        },
+        {
+            "id": "default-russian-soft-sign",
+            "in": {
+                "id": "default-russian-soft-sign",
+                "fn": "slugify",
+                "input": "фильм"
+            },
+            "out": {
+                "slug": "film"
+            }
+        },
+        {
+            "id": "default-russian-drama",
+            "in": {
+                "id": "default-russian-drama",
+                "fn": "slugify",
+                "input": "драма"
+            },
+            "out": {
+                "slug": "drama"
+            }
+        },
+        {
+            "id": "default-greek-diphthongs",
+            "in": {
+                "id": "default-greek-diphthongs",
+                "fn": "slugify",
+                "input": "Ύπαρξη Αυτής η Σκουληκομυρμηγκότρυπα"
+            },
+            "out": {
+                "slug": "iparxi-autis-i-skoulikomirmigkotripa"
+            }
+        },
+        {
+            "id": "default-french-ligature",
+            "in": {
+                "id": "default-french-ligature",
+                "fn": "slugify",
+                "input": "Français Œuf où à"
+            },
+            "out": {
+                "slug": "francais-oeuf-ou-a"
+            }
+        },
+        {
+            "id": "default-arabic-sentence",
+            "in": {
+                "id": "default-arabic-sentence",
+                "fn": "slugify",
+                "input": "هذه هي اللغة العربية"
+            },
+            "out": {
+                "slug": "hthh-hy-llgh-laarby"
+            }
+        },
+        {
+            "id": "default-arabic-hello",
+            "in": {
+                "id": "default-arabic-hello",
+                "fn": "slugify",
+                "input": "مرحبا العالم"
+            },
+            "out": {
+                "slug": "mrhb-laa-lm"
+            }
+        },
+        {
+            "id": "default-dutch-een-jaar",
+            "in": {
+                "id": "default-dutch-een-jaar",
+                "fn": "slugify",
+                "input": "Één jaar"
+            },
+            "out": {
+                "slug": "een-jaar"
+            }
+        },
+        {
+            "id": "default-dutch-ij-diacritics",
+            "in": {
+                "id": "default-dutch-ij-diacritics",
+                "fn": "slugify",
+                "input": "Coördinatie bij één café in België"
+            },
+            "out": {
+                "slug": "cooerdinatie-bij-een-cafe-in-belgie"
+            }
+        },
+        {
+            "id": "default-vietnamese-phrase",
+            "in": {
+                "id": "default-vietnamese-phrase",
+                "fn": "slugify",
+                "input": "tiếng việt rất khó"
+            },
+            "out": {
+                "slug": "tieng-viet-rat-kho"
+            }
+        },
+        {
+            "id": "default-vietnamese-name",
+            "in": {
+                "id": "default-vietnamese-name",
+                "fn": "slugify",
+                "input": "Nguyễn Đăng Khoa"
+            },
+            "out": {
+                "slug": "nguyen-dang-khoa"
+            }
+        },
+        {
+            "id": "default-burmese-sentence",
+            "in": {
+                "id": "default-burmese-sentence",
+                "fn": "slugify",
+                "input": "နှစ်သစ်ကူးတွင် သတ္တဝါတွေ စိတ်ချမ်းသာ ကိုယ်ကျန်းမာ၍ ကောင်းခြင်း အနန္တနှင့် ပြည့်စုံကြပါစေ"
+            },
+            "out": {
+                "slug": "nhitthitkutwin-thttwatwe-seikkhyaantha-koekyaanmaywae-kaungkhyin-anntnhin-pyisonkypase"
+            }
+        },
+        {
+            "id": "default-polish-pangram-1",
+            "in": {
+                "id": "default-polish-pangram-1",
+                "fn": "slugify",
+                "input": "Zażółć żółcią gęślą jaźń"
+            },
+            "out": {
+                "slug": "zazolc-zolcia-gesla-jazn"
+            }
+        },
+        {
+            "id": "default-polish-pangram-2",
+            "in": {
+                "id": "default-polish-pangram-2",
+                "fn": "slugify",
+                "input": "Mężny bądź chroń pułk twój i sześć flag"
+            },
+            "out": {
+                "slug": "mezny-badz-chron-pulk-twoj-i-szesc-flag"
+            }
+        },
+        {
+            "id": "default-georgian-numbers",
+            "in": {
+                "id": "default-georgian-numbers",
+                "fn": "slugify",
+                "input": "ერთი ორი სამი ოთხი ხუთი"
+            },
+            "out": {
+                "slug": "erti-ori-sami-otkhi-khuti"
+            }
+        },
+        {
+            "id": "default-hindi-sample",
+            "in": {
+                "id": "default-hindi-sample",
+                "fn": "slugify",
+                "input": "अ ऒ न द"
+            },
+            "out": {
+                "slug": "a-oii-na-tha"
+            }
+        },
+        {
+            "id": "default-norwegian-vowels",
+            "in": {
+                "id": "default-norwegian-vowels",
+                "fn": "slugify",
+                "input": "Æ Ø Å æ ø å"
+            },
+            "out": {
+                "slug": "ae-oe-aa-ae-oe-aa"
+            }
+        },
+        {
+            "id": "default-croatian-letters",
+            "in": {
+                "id": "default-croatian-letters",
+                "fn": "slugify",
+                "input": "Č Ć Ž Š Đ č ć ž š đ"
+            },
+            "out": {
+                "slug": "c-c-z-s-d-c-c-z-s-d"
+            }
+        },
+        {
+            "id": "default-lithuanian-letters",
+            "in": {
+                "id": "default-lithuanian-letters",
+                "fn": "slugify",
+                "input": "Ą Č Ę Ė Į Š Ų Ū Ž ą č ę ė į š ų ū ž"
+            },
+            "out": {
+                "slug": "a-c-e-e-i-s-u-u-z-a-c-e-e-i-s-u-u-z"
+            }
+        },
+        {
+            "id": "default-yiddish-sentence",
+            "in": {
+                "id": "default-yiddish-sentence",
+                "fn": "slugify",
+                "input": "יאַן אַ טאָן יאָ אי רבֿ גיב דו האַװ האַוו יױרן יוירן אַזױ אַזוי יום־כּיפּור חנוכּה יײַכל מײַן בלײך ניי יע ייִדיש פֿליִען צוך סם פ קץ תּורת־אמת"
+            },
+            "out": {
+                "slug": "yan-a-ton-yo-i-rv-gib-du-hav-hav-yoyrn-yoyrn-azoy-azoy-yum-kipur-khnukh-yaykhl-mayn-bleykh-ney-ye-yidish-flien-tsukh-sm-ph-kts-turs-ms"
+            }
+        },
+        {
+            "id": "default-long-umlauts-1000x",
+            "in": {
+                "id": "default-long-umlauts-1000x",
+                "fn": "slugify",
+                "input": "Übergrößenträger",
+                "input_repeat": 1000,
+                "hash_output": true
+            },
+            "out": {
+                "slug_sha256": "50b18523b4bdb9b3a7eb0ad14cda0dcfefe892e1acf1b2b3057b453f7d365b98",
+                "slug_len": 20000,
+                "slug_prefix": "uebergroessentraegeruebergroessentraegeruebergroessentraegeruebe",
+                "slug_suffix": "egeruebergroessentraegeruebergroessentraegeruebergroessentraeger"
+            }
+        },
+        {
+            "id": "default-long-emoji-5000x",
+            "in": {
+                "id": "default-long-emoji-5000x",
+                "fn": "slugify",
+                "input": "my🎉",
+                "input_repeat": 5000,
+                "hash_output": true
+            },
+            "out": {
+                "slug_sha256": "9e9ba69053da5167ef3679e415e943ae179772cd2ba7c8975f2b6fb1ff094d00",
+                "slug_len": 14999,
+                "slug_prefix": "my-my-my-my-my-my-my-my-my-my-my-my-my-my-my-my-my-my-my-my-my-m",
+                "slug_suffix": "y-my-my-my-my-my-my-my-my-my-my-my-my-my-my-my-my-my-my-my-my-my"
+            }
+        },
+        {
+            "id": "default-long-flag-emoji-5000x",
+            "in": {
+                "id": "default-long-flag-emoji-5000x",
+                "fn": "slugify",
+                "input": "hi🇦🇹",
+                "input_repeat": 5000,
+                "hash_output": true
+            },
+            "out": {
+                "slug_sha256": "3bb5d20105c049f4c61387827698ff3a8eace3c93ec473fdcfd7d02635a1ca85",
+                "slug_len": 14999,
+                "slug_prefix": "hi-hi-hi-hi-hi-hi-hi-hi-hi-hi-hi-hi-hi-hi-hi-hi-hi-hi-hi-hi-hi-h",
+                "slug_suffix": "i-hi-hi-hi-hi-hi-hi-hi-hi-hi-hi-hi-hi-hi-hi-hi-hi-hi-hi-hi-hi-hi"
+            }
+        }
+    ]
+}

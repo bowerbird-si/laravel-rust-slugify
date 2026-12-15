@@ -1,22 +1,19 @@
-# Conformance
+# Conformance oracle
 
-PHP is the oracle. The pinned PHP project in `php/` runs every case in `cases/` through
-cocur/slugify and writes the results to `fixtures/`. The Rust tests compare the package's
-output with those fixtures.
+This directory holds the pinned PHP oracle for `laravel-rust-slugify` (and its tandem Go port).
 
-```text
-conformance/
-├── cases/       inputs, one case per call or scenario, each with a stable id
-├── php/         the Composer project that pins cocur/slugify v4.8.0
-├── fixtures/    PHP's output, generated and committed, with provenance
-└── generate.sh  the regeneration command named in parity.toml
-```
+- `php/`: Composer project pinning `cocur/slugify` `v4.8.0` alongside `illuminate/container` and `illuminate/support`.
+- `cases/`: Deterministic JSON inputs grouped by feature (`default.json`, `options.json`, `rulesets.json`, `custom_rules.json`, `laravel.json`).
+- `fixtures/`: PHP's generated outputs, committed with provenance (`generated_by` in every file plus `manifest.json`). Never edit these by hand.
+- `generate.sh`: Runs `composer install` and `php generate.php` inside the pinned container image (`scripts/kit parity regenerate`).
 
-Regenerate in the pinned image (`[environment] image` in `parity.toml`), then compare:
+## Fixture count rule
+
+`[fixtures] count` in `parity.toml` equals the sum of the `cases` array lengths across all fixture files listed in `conformance/fixtures/manifest.json` (`total_cases`).
+
+## Regenerating and verifying
 
 ```sh
 scripts/kit parity regenerate
-scripts/kit parity check     # fails if the committed fixtures differ from what PHP generates
+scripts/kit parity check
 ```
-
-Never edit a fixture by hand. The php-parity skill describes cases, diffs and differences from PHP.

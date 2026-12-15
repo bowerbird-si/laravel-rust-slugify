@@ -1,0 +1,815 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "cocur/slugify": "v4.8.0",
+            "illuminate/container": "v13.46.0",
+            "illuminate/support": "v13.46.0"
+        }
+    },
+    "group": "rulesets",
+    "cases": [
+        {
+            "id": "ruleset-arabic",
+            "in": {
+                "id": "ruleset-arabic",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "arabic"
+                    ]
+                },
+                "input": "أ ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي"
+            },
+            "out": {
+                "slug": "a-b-t-th-g-h-kh-d-th-r-z-s-sh-s-d-t-th-aa-gh-f-k-k-l-m-n-h-o-y"
+            }
+        },
+        {
+            "id": "ruleset-armenian",
+            "in": {
+                "id": "ruleset-armenian",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "armenian"
+                    ]
+                },
+                "input": "Ա Բ Գ Դ Ե Զ Է Ը Թ Ժ Ի Լ Խ Ծ Կ Հ Ձ Ղ Ճ Մ և Օ Ֆ ա բ գ"
+            },
+            "out": {
+                "slug": "a-b-g-d-e-z-e-y-th-zh-i-l-kh-ts-k-h-dz-gh-tch-m-ev-o-f-a-b-g"
+            }
+        },
+        {
+            "id": "ruleset-austrian",
+            "in": {
+                "id": "ruleset-austrian",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "austrian"
+                    ]
+                },
+                "input": "Ä Ö Ü ẞ ä ö ü ß"
+            },
+            "out": {
+                "slug": "ae-oe-ue-ss-ae-oe-ue-ss"
+            }
+        },
+        {
+            "id": "ruleset-azerbaijani",
+            "in": {
+                "id": "ruleset-azerbaijani",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "azerbaijani"
+                    ]
+                },
+                "input": "Fərhad Səfərov əöüğşçı ƏÇĞİŞÖÜ"
+            },
+            "out": {
+                "slug": "ferhad-seferov-eougsci-ecgisou"
+            }
+        },
+        {
+            "id": "ruleset-bulgarian",
+            "in": {
+                "id": "ruleset-bulgarian",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "bulgarian"
+                    ]
+                },
+                "input": "България щурм ия йо ьо Юлия Ясен"
+            },
+            "out": {
+                "slug": "balgaria-shturm-ia-i-io-iulia-iasen"
+            }
+        },
+        {
+            "id": "ruleset-burmese",
+            "in": {
+                "id": "ruleset-burmese",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "burmese"
+                    ]
+                },
+                "input": "က ခ ဂ ဃ င ေါင် ိုက် ောက် န်ုပ် ၀၁၂၃၄၅၆၇၈၉"
+            },
+            "out": {
+                "slug": "k-kh-g-ga-ng-aung-aik-auk-nub-0123456789"
+            }
+        },
+        {
+            "id": "ruleset-chinese",
+            "in": {
+                "id": "ruleset-chinese",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "chinese"
+                    ]
+                },
+                "input": "活动日起 北京 上海"
+            },
+            "out": {
+                "slug": "huodongriqi-beijing-shanghai"
+            }
+        },
+        {
+            "id": "ruleset-croatian",
+            "in": {
+                "id": "ruleset-croatian",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "croatian"
+                    ]
+                },
+                "input": "Č Ć Ž Š Đ č ć ž š đ"
+            },
+            "out": {
+                "slug": "c-c-z-s-dj-c-c-z-s-dj"
+            }
+        },
+        {
+            "id": "ruleset-custom-fonts",
+            "in": {
+                "id": "ruleset-custom-fonts",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "custom-fonts"
+                    ]
+                },
+                "input": "𝐚 𝐛 𝐜 𝐀 𝐁 𝐂 𝒶 𝒷 𝒸 ⓐ ⓑ ⓒ 𝕒 𝕓 𝕔 𝔞 𝔟 𝔠 ͕a͕ ͛⦚z͛⦚"
+            },
+            "out": {
+                "slug": "a-b-c-a-b-c-a-b-c-a-b-c-a-b-c-a-b-c-a-z"
+            }
+        },
+        {
+            "id": "ruleset-czech",
+            "in": {
+                "id": "ruleset-czech",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "czech"
+                    ]
+                },
+                "input": "Á É Í Ó Ú Ý á é í ó ú ý Č Ď Ě Ň Ř Š Ť Ů Ž"
+            },
+            "out": {
+                "slug": "a-e-i-o-u-y-a-e-i-o-u-y-c-d-e-n-r-s-t-u-z"
+            }
+        },
+        {
+            "id": "ruleset-danish",
+            "in": {
+                "id": "ruleset-danish",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "danish"
+                    ]
+                },
+                "input": "Æ æ Ø ø Å å É é"
+            },
+            "out": {
+                "slug": "ae-ae-oe-oe-aa-aa-e-e"
+            }
+        },
+        {
+            "id": "ruleset-default",
+            "in": {
+                "id": "ruleset-default",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "default"
+                    ]
+                },
+                "input": "°¹²³@€£¥ © ® À Á Â Ã Ä Å Æ Ç É Ê Ë Ñ Œ ß"
+            },
+            "out": {
+                "slug": "0123at-c-a-a-a-a-aa-ae-c-e-e-e-n-oe"
+            }
+        },
+        {
+            "id": "ruleset-esperanto",
+            "in": {
+                "id": "ruleset-esperanto",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "esperanto"
+                    ]
+                },
+                "input": "serĉi ĝojo ĥoro ĵaŭdo ŝipo ŭa Ĉ Ĝ Ĥ Ĵ Ŝ Ŭ"
+            },
+            "out": {
+                "slug": "sercxi-gxojo-hxoro-jxauxdo-sxipo-uxa-cx-gx-hx-jx-sx-ux"
+            }
+        },
+        {
+            "id": "ruleset-estonian",
+            "in": {
+                "id": "ruleset-estonian",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "estonian"
+                    ]
+                },
+                "input": "Š Ž Õ Ä Ö Ü š ž õ ä ö ü"
+            },
+            "out": {
+                "slug": "s-z-o-a-o-u-s-z-o-a-o-u"
+            }
+        },
+        {
+            "id": "ruleset-finnish",
+            "in": {
+                "id": "ruleset-finnish",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "finnish"
+                    ]
+                },
+                "input": "Ä Ö ä ö Hyvää yötä"
+            },
+            "out": {
+                "slug": "a-o-a-o-hyvaa-yota"
+            }
+        },
+        {
+            "id": "ruleset-french",
+            "in": {
+                "id": "ruleset-french",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "french"
+                    ]
+                },
+                "input": "À Â Æ Ç É È Ê Ë Ï Î Ô Œ Ù Û Ü Ÿ à â æ ç é è ê ë ï î ô œ ù û ü ÿ"
+            },
+            "out": {
+                "slug": "a-a-ae-c-e-e-e-e-i-i-o-oe-u-u-u-y-a-a-ae-c-e-e-e-e-i-i-o-oe-u-u-u-y"
+            }
+        },
+        {
+            "id": "ruleset-georgian",
+            "in": {
+                "id": "ruleset-georgian",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "georgian"
+                    ]
+                },
+                "input": "ერთი ორი სამი ოთხი ხუთი"
+            },
+            "out": {
+                "slug": "erti-ori-sami-otkhi-khuti"
+            }
+        },
+        {
+            "id": "ruleset-german",
+            "in": {
+                "id": "ruleset-german",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "german"
+                    ]
+                },
+                "input": "Ä Ö Ü ẞ ä ö ü ß Übergrößenträger"
+            },
+            "out": {
+                "slug": "ae-oe-ue-ss-ae-oe-ue-ss-uebergroessentraeger"
+            }
+        },
+        {
+            "id": "ruleset-greek",
+            "in": {
+                "id": "ruleset-greek",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "greek"
+                    ]
+                },
+                "input": "ΑΥ ΟΥ ΕΥ ΕΙ ΟΙ Ύπαρξη Αυτής η Σκουληκομυρμηγκότρυπα"
+            },
+            "out": {
+                "slug": "au-ou-eu-i-i-iparxi-autis-i-skoulikomirmigkotripa"
+            }
+        },
+        {
+            "id": "ruleset-gujarati",
+            "in": {
+                "id": "ruleset-gujarati",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "gujarati"
+                    ]
+                },
+                "input": "અ આ ઇ ઈ ઉ ઊ ક ખ ગ ઘ ટ ઠ ઙ ગુજરાતી"
+            },
+            "out": {
+                "slug": "a-aa-i-i-u-u-ka-kha-ga-gha-a-ha-e-ga-jara-ta"
+            }
+        },
+        {
+            "id": "ruleset-hindi",
+            "in": {
+                "id": "ruleset-hindi",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "hindi"
+                    ]
+                },
+                "input": "अ आ इ ई उ ऊ ए ऐ ओ औ ऒ न द क्ष त्र ज्ञ"
+            },
+            "out": {
+                "slug": "a-aa-i-ii-u-uu-e-ai-o-ou-oii-na-tha-ka-shha-ta-ra-ja-nia"
+            }
+        },
+        {
+            "id": "ruleset-hungarian",
+            "in": {
+                "id": "ruleset-hungarian",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "hungarian"
+                    ]
+                },
+                "input": "Á É Í Ó Ö Ő Ú Ü Ű á é í ó ö ő ú ü ű"
+            },
+            "out": {
+                "slug": "a-e-i-o-o-o-u-u-u-a-e-i-o-o-o-u-u-u"
+            }
+        },
+        {
+            "id": "ruleset-italian",
+            "in": {
+                "id": "ruleset-italian",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "italian"
+                    ]
+                },
+                "input": "À È Ì Ò Ù à é è ì ò ù Perché città più"
+            },
+            "out": {
+                "slug": "a-e-i-o-u-a-e-e-i-o-u-perche-citta-piu"
+            }
+        },
+        {
+            "id": "ruleset-korean",
+            "in": {
+                "id": "ruleset-korean",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "korean"
+                    ]
+                },
+                "input": "가 각 간 갈 감 갑 갓 강 개 객"
+            },
+            "out": {
+                "slug": "ga-gak-gan-gal-gam-gap-gat-gang-gae-gaek"
+            }
+        },
+        {
+            "id": "ruleset-latvian",
+            "in": {
+                "id": "ruleset-latvian",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "latvian"
+                    ]
+                },
+                "input": "Ā Ē Ģ Ī Ķ Ļ Ņ Ū ā ē ģ ī ķ ļ ņ ū"
+            },
+            "out": {
+                "slug": "a-e-g-i-k-l-n-u-a-e-g-i-k-l-n-u"
+            }
+        },
+        {
+            "id": "ruleset-lithuanian",
+            "in": {
+                "id": "ruleset-lithuanian",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "lithuanian"
+                    ]
+                },
+                "input": "Ą Č Ę Ė Į Š Ų Ū Ž ą č ę ė į š ų ū ž"
+            },
+            "out": {
+                "slug": "a-c-e-e-i-s-u-u-z-a-c-e-e-i-s-u-u-z"
+            }
+        },
+        {
+            "id": "ruleset-macedonian",
+            "in": {
+                "id": "ruleset-macedonian",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "macedonian"
+                    ]
+                },
+                "input": "Ѓезвето беше полно со црно кафе. Ѕ ѕ s"
+            },
+            "out": {
+                "slug": "gjezveto-beshe-polno-so-crno-kafe-dz-dz-s"
+            }
+        },
+        {
+            "id": "ruleset-norwegian",
+            "in": {
+                "id": "ruleset-norwegian",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "norwegian"
+                    ]
+                },
+                "input": "Æ Ø Å æ ø å Blåbærsyltetøy"
+            },
+            "out": {
+                "slug": "ae-oe-aa-ae-oe-aa-blaabaersyltetoey"
+            }
+        },
+        {
+            "id": "ruleset-persian",
+            "in": {
+                "id": "ruleset-persian",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "persian"
+                    ]
+                },
+                "input": "ا ب پ ت ث ج چ ح خ د ذ ر ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن و ه ی"
+            },
+            "out": {
+                "slug": "a-b-p-t-th-j-ch-h-kh-d-th-r-z-zh-s-sh-s-z-t-z-a-gh-f-g-g-l-m-n-o-h-y"
+            }
+        },
+        {
+            "id": "ruleset-polish",
+            "in": {
+                "id": "ruleset-polish",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "polish"
+                    ]
+                },
+                "input": "Ą Ć Ę Ł Ń Ó Ś Ź Ż ą ć ę ł ń ó ś ź ż"
+            },
+            "out": {
+                "slug": "a-c-e-l-n-o-s-z-z-a-c-e-l-n-o-s-z-z"
+            }
+        },
+        {
+            "id": "ruleset-portuguese-brazil",
+            "in": {
+                "id": "ruleset-portuguese-brazil",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "portuguese-brazil"
+                    ]
+                },
+                "input": "Ação coração são paulo é ó ú â ê ô ç à"
+            },
+            "out": {
+                "slug": "acao-coracao-sao-paulo-e-o-u-a-e-o-c-a"
+            }
+        },
+        {
+            "id": "ruleset-romanian",
+            "in": {
+                "id": "ruleset-romanian",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "romanian"
+                    ]
+                },
+                "input": "ă î â ş ș ţ ț Ă Î Â Ş Ș Ţ Ț"
+            },
+            "out": {
+                "slug": "a-i-a-s-s-t-t-a-i-a-s-s-t-t"
+            }
+        },
+        {
+            "id": "ruleset-russian",
+            "in": {
+                "id": "ruleset-russian",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "russian"
+                    ]
+                },
+                "input": "Привет мир Ъ Ь Ё Э Ю Я фильм драма"
+            },
+            "out": {
+                "slug": "privet-mir-e-e-yu-ya-film-drama"
+            }
+        },
+        {
+            "id": "ruleset-serbian",
+            "in": {
+                "id": "ruleset-serbian",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "serbian"
+                    ]
+                },
+                "input": "А Б В Г Д Ђ Е Ж З И Ј К Л Љ М Н Њ О П Р С Т Ћ У Ф Х Ц Ч Џ Ш а б в г д ђ е ж з и ј к л љ м н њ о п р с т ћ у ф х ц ч џ ш Š Đ Ž Ć Č š đ ž ć č"
+            },
+            "out": {
+                "slug": "a-b-v-g-d-dj-e-z-z-i-j-k-l-lj-m-n-nj-o-p-r-s-t-c-u-f-h-c-c-dz-s-a-b-v-g-d-dj-e-z-z-i-j-k-l-lj-m-n-nj-o-p-r-s-t-c-u-f-h-c-c-dz-s-s-dj-z-c-c-s-dj-z-c-c"
+            }
+        },
+        {
+            "id": "ruleset-slovak",
+            "in": {
+                "id": "ruleset-slovak",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "slovak"
+                    ]
+                },
+                "input": "Á Ä Č Ď É Í Ĺ Ľ Ň Ó Ô Ŕ Š Ť Ú Ý Ž á ä č ď é í ĺ ľ ň ó ô ŕ š ť ú ý ž"
+            },
+            "out": {
+                "slug": "a-a-c-d-e-i-l-l-n-o-o-r-s-t-u-y-z-a-a-c-d-e-i-l-l-n-o-o-r-s-t-u-y-z"
+            }
+        },
+        {
+            "id": "ruleset-swedish",
+            "in": {
+                "id": "ruleset-swedish",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "swedish"
+                    ]
+                },
+                "input": "Ä Å Ö ä å ö Smörgåsbord"
+            },
+            "out": {
+                "slug": "a-a-o-a-a-o-smorgasbord"
+            }
+        },
+        {
+            "id": "ruleset-turkish",
+            "in": {
+                "id": "ruleset-turkish",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "turkish"
+                    ]
+                },
+                "input": "Ç Ğ İ Ş Ö Ü ç ğ ı ş ö ü İstanbul güneşi"
+            },
+            "out": {
+                "slug": "c-g-i-s-o-u-c-g-i-s-o-u-istanbul-gunesi"
+            }
+        },
+        {
+            "id": "ruleset-turkmen",
+            "in": {
+                "id": "ruleset-turkmen",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "turkmen"
+                    ]
+                },
+                "input": "Ç Ä Ž Ň Ö Ş Ü Ý ç ä ž ň ö ş ü ý"
+            },
+            "out": {
+                "slug": "c-a-z-n-o-s-u-y-c-a-z-n-o-s-u-y"
+            }
+        },
+        {
+            "id": "ruleset-ukrainian",
+            "in": {
+                "id": "ruleset-ukrainian",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "ukrainian"
+                    ]
+                },
+                "input": "Ґ І Ї Є ґ і ї є"
+            },
+            "out": {
+                "slug": "g-i-ji-ye-g-i-ji-ye"
+            }
+        },
+        {
+            "id": "ruleset-vietnamese",
+            "in": {
+                "id": "ruleset-vietnamese",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "vietnamese"
+                    ]
+                },
+                "input": "tiếng việt rất khó Nguyễn Đăng Khoa Đ đ"
+            },
+            "out": {
+                "slug": "tieng-viet-rat-kh-nguyen-ng-khoa"
+            }
+        },
+        {
+            "id": "ruleset-yiddish",
+            "in": {
+                "id": "ruleset-yiddish",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "yiddish"
+                    ]
+                },
+                "input": "יאַן אַ טאָן יאָ אי רבֿ יום־כּיפּור ייִדיש תּורת־אמת"
+            },
+            "out": {
+                "slug": "yan-a-ton-yo-i-rv-yum-kipur-yidish-turs-ms"
+            }
+        },
+        {
+            "id": "ruleset-precedence-default-german-over-turkish",
+            "in": {
+                "id": "ruleset-precedence-default-german-over-turkish",
+                "fn": "slugify",
+                "input": "für ä ö ü"
+            },
+            "out": {
+                "slug": "fuer-ae-oe-ue"
+            }
+        },
+        {
+            "id": "ruleset-precedence-activate-turkish-overrides-german",
+            "in": {
+                "id": "ruleset-precedence-activate-turkish-overrides-german",
+                "fn": "slugify",
+                "activate_rulesets": [
+                    "turkish"
+                ],
+                "input": "für ä ö ü"
+            },
+            "out": {
+                "slug": "fur-ae-o-u"
+            }
+        },
+        {
+            "id": "ruleset-precedence-ctor-order-turkish-last",
+            "in": {
+                "id": "ruleset-precedence-ctor-order-turkish-last",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "default",
+                        "german",
+                        "turkish"
+                    ]
+                },
+                "input": "für ä ö ü"
+            },
+            "out": {
+                "slug": "fur-ae-o-u"
+            }
+        },
+        {
+            "id": "ruleset-precedence-ctor-order-german-last",
+            "in": {
+                "id": "ruleset-precedence-ctor-order-german-last",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "default",
+                        "turkish",
+                        "german"
+                    ]
+                },
+                "input": "für ä ö ü"
+            },
+            "out": {
+                "slug": "fuer-ae-oe-ue"
+            }
+        },
+        {
+            "id": "ruleset-per-call-override-does-not-mutate",
+            "in": {
+                "id": "ruleset-per-call-override-does-not-mutate",
+                "fn": "slugify",
+                "call_options": {
+                    "ruleset": "turkish"
+                },
+                "input": "für",
+                "follow_up": {
+                    "input": "für"
+                }
+            },
+            "out": {
+                "slug": "fur",
+                "follow_up_slug": "fuer"
+            }
+        },
+        {
+            "id": "ruleset-empty-list-no-transliteration",
+            "in": {
+                "id": "ruleset-empty-list-no-transliteration",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": []
+                },
+                "input": "Hällo Wörld"
+            },
+            "out": {
+                "slug": "h-llo-w-rld"
+            }
+        },
+        {
+            "id": "ruleset-unknown-construct",
+            "in": {
+                "id": "ruleset-unknown-construct",
+                "fn": "unknown_ruleset",
+                "mode": "construct",
+                "ruleset": "nonexistent-lang"
+            },
+            "out": {
+                "error": "OutOfBoundsException",
+                "message": "ruleset 'nonexistent-lang' does not exist"
+            }
+        },
+        {
+            "id": "ruleset-unknown-activate",
+            "in": {
+                "id": "ruleset-unknown-activate",
+                "fn": "unknown_ruleset",
+                "mode": "activate",
+                "ruleset": "nonexistent-lang"
+            },
+            "out": {
+                "error": "OutOfBoundsException",
+                "message": "ruleset 'nonexistent-lang' does not exist"
+            }
+        },
+        {
+            "id": "ruleset-unknown-per-call",
+            "in": {
+                "id": "ruleset-unknown-per-call",
+                "fn": "unknown_ruleset",
+                "mode": "per_call",
+                "ruleset": "nonexistent-lang"
+            },
+            "out": {
+                "error": "OutOfBoundsException",
+                "message": "ruleset 'nonexistent-lang' does not exist"
+            }
+        },
+        {
+            "id": "ruleset-unknown-provider",
+            "in": {
+                "id": "ruleset-unknown-provider",
+                "fn": "unknown_ruleset",
+                "mode": "provider",
+                "ruleset": "nonexistent-lang"
+            },
+            "out": {
+                "error": "OutOfBoundsException",
+                "message": "ruleset 'nonexistent-lang' does not exist"
+            }
+        }
+    ]
+}

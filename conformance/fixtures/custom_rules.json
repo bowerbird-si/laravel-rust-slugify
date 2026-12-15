@@ -1,0 +1,297 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "cocur/slugify": "v4.8.0",
+            "illuminate/container": "v13.46.0",
+            "illuminate/support": "v13.46.0"
+        }
+    },
+    "group": "custom_rules",
+    "cases": [
+        {
+            "id": "custom-add-rule-single",
+            "in": {
+                "id": "custom-add-rule-single",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": []
+                },
+                "add_rule": [
+                    [
+                        "X",
+                        "y"
+                    ]
+                ],
+                "input": "X"
+            },
+            "out": {
+                "slug": "y"
+            }
+        },
+        {
+            "id": "custom-add-rule-example-hi",
+            "in": {
+                "id": "custom-add-rule-example-hi",
+                "fn": "slugify",
+                "add_rule": [
+                    [
+                        "i",
+                        "ey"
+                    ]
+                ],
+                "input": "Hi"
+            },
+            "out": {
+                "slug": "hey"
+            }
+        },
+        {
+            "id": "custom-add-rule-overrides-builtin",
+            "in": {
+                "id": "custom-add-rule-overrides-builtin",
+                "fn": "slugify",
+                "add_rule": [
+                    [
+                        "ä",
+                        "a-custom"
+                    ]
+                ],
+                "input": "Hällo"
+            },
+            "out": {
+                "slug": "ha-customllo"
+            }
+        },
+        {
+            "id": "custom-add-rules-multiple",
+            "in": {
+                "id": "custom-add-rules-multiple",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": []
+                },
+                "add_rules": {
+                    "x": "y",
+                    "a": "b"
+                },
+                "input": "xa"
+            },
+            "out": {
+                "slug": "yb"
+            }
+        },
+        {
+            "id": "custom-strtr-longest-match-first",
+            "in": {
+                "id": "custom-strtr-longest-match-first",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": []
+                },
+                "add_rules": {
+                    "a": "one",
+                    "ab": "two",
+                    "abc": "three"
+                },
+                "input": "abc ab a"
+            },
+            "out": {
+                "slug": "three-two-one"
+            }
+        },
+        {
+            "id": "custom-strtr-leftmost-then-longest",
+            "in": {
+                "id": "custom-strtr-leftmost-then-longest",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": []
+                },
+                "add_rules": {
+                    "ab": "X",
+                    "bc": "Y"
+                },
+                "input": "abc"
+            },
+            "out": {
+                "slug": "xc"
+            }
+        },
+        {
+            "id": "custom-strtr-single-pass-non-recursive",
+            "in": {
+                "id": "custom-strtr-single-pass-non-recursive",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": []
+                },
+                "add_rules": {
+                    "a": "b",
+                    "b": "c"
+                },
+                "input": "ab"
+            },
+            "out": {
+                "slug": "bc"
+            }
+        },
+        {
+            "id": "custom-activate-then-add-rule-precedence",
+            "in": {
+                "id": "custom-activate-then-add-rule-precedence",
+                "fn": "slugify",
+                "constructor_options": {
+                    "rulesets": [
+                        "default"
+                    ]
+                },
+                "activate_rulesets": [
+                    "esperanto"
+                ],
+                "add_rule": [
+                    [
+                        "ĉ",
+                        "ch"
+                    ]
+                ],
+                "input": "serĉi ĝojo"
+            },
+            "out": {
+                "slug": "serchi-gxojo"
+            }
+        },
+        {
+            "id": "provider-file-loads-single-json",
+            "in": {
+                "id": "provider-file-loads-single-json",
+                "fn": "file_provider",
+                "files": {
+                    "german": {
+                        "ä": "a",
+                        "ß": "ss"
+                    }
+                },
+                "constructor_options": {
+                    "rulesets": [
+                        "german"
+                    ]
+                },
+                "input": "Hällo Straße"
+            },
+            "out": {
+                "slug": "hallo-strasse"
+            }
+        },
+        {
+            "id": "provider-file-activates-multiple-json",
+            "in": {
+                "id": "provider-file-activates-multiple-json",
+                "fn": "file_provider",
+                "files": {
+                    "german": {
+                        "ä": "a",
+                        "ß": "ss"
+                    },
+                    "austrian": {
+                        "ß": "sz"
+                    }
+                },
+                "constructor_options": {
+                    "rulesets": [
+                        "german"
+                    ]
+                },
+                "activate_rulesets": [
+                    "austrian"
+                ],
+                "input": "Hällo Straße"
+            },
+            "out": {
+                "slug": "hallo-strasze"
+            }
+        },
+        {
+            "id": "provider-file-per-call-ruleset",
+            "in": {
+                "id": "provider-file-per-call-ruleset",
+                "fn": "file_provider",
+                "files": {
+                    "base": {
+                        "ä": "ae"
+                    },
+                    "override": {
+                        "ä": "a"
+                    }
+                },
+                "constructor_options": {
+                    "rulesets": [
+                        "base"
+                    ]
+                },
+                "call_options": {
+                    "ruleset": "override"
+                },
+                "input": "Hällo"
+            },
+            "out": {
+                "slug": "hallo"
+            }
+        },
+        {
+            "id": "provider-default-meta-counts-and-const",
+            "in": {
+                "id": "provider-default-meta-counts-and-const",
+                "fn": "default_provider_meta"
+            },
+            "out": {
+                "const_lowercase_numbers_dashes": "/[^A-Za-z0-9]+/",
+                "ruleset_count": 41,
+                "rulesets": {
+                    "arabic": 28,
+                    "armenian": 77,
+                    "austrian": 8,
+                    "azerbaijani": 14,
+                    "bulgarian": 63,
+                    "burmese": 114,
+                    "chinese": 6933,
+                    "croatian": 10,
+                    "custom-fonts": 1698,
+                    "czech": 30,
+                    "danish": 8,
+                    "default": 181,
+                    "esperanto": 12,
+                    "estonian": 12,
+                    "finnish": 4,
+                    "french": 32,
+                    "georgian": 33,
+                    "german": 8,
+                    "greek": 109,
+                    "gujarati": 53,
+                    "hindi": 64,
+                    "hungarian": 18,
+                    "italian": 11,
+                    "korean": 589,
+                    "latvian": 16,
+                    "lithuanian": 18,
+                    "macedonian": 62,
+                    "norwegian": 6,
+                    "persian": 32,
+                    "polish": 18,
+                    "portuguese-brazil": 181,
+                    "romanian": 14,
+                    "russian": 66,
+                    "serbian": 70,
+                    "slovak": 34,
+                    "swedish": 6,
+                    "turkish": 12,
+                    "turkmen": 16,
+                    "ukrainian": 8,
+                    "vietnamese": 90,
+                    "yiddish": 50
+                }
+            }
+        }
+    ]
+}
