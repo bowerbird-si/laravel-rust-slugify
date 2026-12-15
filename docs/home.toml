@@ -1,6 +1,6 @@
 tagline = "Rust port of cocur/slugify: multilingual URL slug generator with 41 language rulesets and custom rules."
 lead = "Generates URL-safe slugs matching cocur/slugify v4.8.0 across all 41 built-in language rulesets, custom single-pass transliteration rules, file-backed providers, bounded input and regex limits, and Laravel for Rust service provider and facade integration. Verified against 145 PHP-generated fixtures."
-install = "cargo add --git https://github.com/bowerbird-si/laravel-rust-slugify laravel-rust-slugify"
+install = "cargo add laravel-rust-slugify"
 
 [[feature]]
 title = "All 41 language rulesets"

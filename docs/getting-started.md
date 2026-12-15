@@ -12,13 +12,13 @@ Install `laravel-rust-slugify` (or the framework-free `laravel-rust-slugify-core
 Add `laravel-rust-slugify` for a Laravel for Rust application:
 
 ```shellscript
-cargo add --git https://github.com/bowerbird-si/laravel-rust-slugify laravel-rust-slugify
+cargo add laravel-rust-slugify
 ```
 
 Or add only the framework-free core crate when you do not need Laravel integration:
 
 ```shellscript
-cargo add --git https://github.com/bowerbird-si/laravel-rust-slugify laravel-rust-slugify-core
+cargo add laravel-rust-slugify-core
 ```
 
 ## Minimal example
