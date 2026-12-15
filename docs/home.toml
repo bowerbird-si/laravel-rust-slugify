@@ -1,0 +1,92 @@
+tagline = "Rust port of cocur/slugify: multilingual URL slug generator with 41 language rulesets and custom rules."
+lead = "Generates URL-safe slugs matching cocur/slugify v4.8.0 across all 41 built-in language rulesets, custom single-pass transliteration rules, file-backed providers, bounded regex and input limits, and Laravel for Rust service provider and facade integration. Verified against 142 PHP-generated fixtures."
+install = "cargo add --git https://github.com/bowerbird-si/laravel-rust-slugify laravel-rust-slugify"
+
+[[feature]]
+title = "All 41 language rulesets"
+text = "Ships all 10,808 rules across 41 upstream rulesets (German, French, Turkish, Greek, Cyrillic, Arabic, Chinese, Korean, Yiddish, and more), generated from cocur/slugify v4.8.0."
+
+[[feature]]
+title = "Single-pass transliteration"
+text = "Matches PHP strtr leftmost-longest semantics in linear time with a cached Aho-Corasick automaton, supporting multi-character rules and custom overrides."
+
+[[feature]]
+title = "Full option and regex parity"
+text = "Supports separator, regexp (including PCRE delimiters, flags, and lookarounds), lowercase, lowercase_after_regexp, trim (complete separators), strip_tags, and per-call ruleset overrides."
+
+[[feature]]
+title = "Bounded input and regex cost"
+text = "Enforces configurable Limits on input length, pattern length, compiled regex size, lookaround backtrack steps, rule counts, and FileRuleProvider paths."
+
+[[feature]]
+title = "Framework-free core crate"
+text = "Use laravel-rust-slugify-core in CLIs, workers, or any Rust web framework with zero dependency on Laravel for Rust."
+
+[[feature]]
+title = "Laravel provider and facade"
+text = "Includes SlugifyServiceProvider, SlugifyFacade, and SLUGIFY_* environment configuration via SlugifyConfig with boot-time validation."
+
+[[example]]
+title = "Generate multilingual slugs"
+text = "Slugify UTF-8 titles with default rulesets or apply a temporary per-call ruleset without mutating the instance."
+lang = "rust"
+code = """
+use laravel_rust_slugify::{Slugify, SlugifyCallOptions, SlugifyError};
+
+pub fn make_slugs() -> Result<(), SlugifyError> {
+    let slugify = Slugify::new();
+    assert_eq!(slugify.slugify("Hello World!")?, "hello-world");
+    assert_eq!(slugify.slugify("Übergrößenträger")?, "uebergroessentraeger");
+    assert_eq!(
+        slugify.slugify_with("für", &SlugifyCallOptions::new().ruleset("turkish"))?,
+        "fur"
+    );
+    assert_eq!(slugify.slugify("für")?, "fuer");
+    Ok(())
+}
+"""
+
+[[example]]
+title = "Register in Laravel for Rust"
+text = "Wire SlugifyServiceProvider and customize SLUGIFY_* options through SlugifyConfig."
+lang = "rust"
+code = """
+use laravel::Application;
+use laravel_rust_slugify::{SlugifyConfig, SlugifyFacade, SlugifyServiceProvider};
+
+pub fn build_app() -> Application {
+    Application::configure()
+        .with_providers(|providers| {
+            providers.add(SlugifyServiceProvider::new());
+        })
+        .with_config(|config, _env| {
+            config.section_mut::<SlugifyConfig>().set_strip_tags(true);
+        })
+        .with_routing(|routing, _| {
+            routing.routes(|router| {
+                router.get("/slug", || async {
+                    SlugifyFacade::slugify_current("<p>Hello World!</p>").await
+                });
+            });
+        })
+        .create()
+}
+"""
+
+[[example]]
+title = "Split CamelCase with lowercase_after_regexp"
+text = "Evaluate a bounded lookaround regexp before lowercasing to produce snake_case slugs."
+lang = "rust"
+code = """
+use laravel_rust_slugify::{Slugify, SlugifyCallOptions, SlugifyError};
+
+pub fn camel_to_snake(input: &str) -> Result<String, SlugifyError> {
+    let slugify = Slugify::new();
+    let opts = SlugifyCallOptions::new()
+        .regexp("/(?<=[[:^upper:]])(?=[[:upper:]])/")
+        .lowercase(true)
+        .lowercase_after_regexp(true)
+        .separator("_");
+    slugify.slugify_with(input, &opts)
+}
+"""

@@ -77,7 +77,7 @@ See the [guide](https://github.com/bowerbird-si/laravel-rust-slugify/blob/main/d
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-24 tests · 142 PHP fixtures (counted by `kit readme`)
+29 tests · 142 PHP fixtures (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->

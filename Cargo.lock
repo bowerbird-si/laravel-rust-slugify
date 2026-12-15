@@ -1986,6 +1986,7 @@ dependencies = [
  "laravel-rust-slugify-core",
  "serde",
  "serde_json",
+ "tempfile",
  "thiserror",
  "tokio",
 ]
