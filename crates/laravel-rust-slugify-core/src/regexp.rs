@@ -63,6 +63,13 @@ fn closing_delimiter(open: char) -> char {
     }
 }
 
+const fn is_regex_meta(ch: char) -> bool {
+    matches!(
+        ch,
+        '|' | '.' | '+' | '*' | '?' | '^' | '$' | '(' | ')' | '[' | ']' | '{' | '}' | '\\'
+    )
+}
+
 fn parse_pcre(pattern: &str) -> Result<(String, PcreFlags), SlugifyError> {
     let mut chars = pattern.char_indices();
     let Some((_, open)) = chars.next() else {
@@ -90,7 +97,7 @@ fn parse_pcre(pattern: &str) -> Result<(String, PcreFlags), SlugifyError> {
 
     for (idx, ch) in chars {
         if escaped {
-            if ch == close || (paired && ch == open) {
+            if (ch == close || (paired && ch == open)) && !is_regex_meta(ch) {
                 body.push(ch);
             } else {
                 body.push('\\');
@@ -283,6 +290,10 @@ mod tests {
 
         let camel = CompiledRegexp::compile("/(?<=[[:^upper:]])(?=[[:upper:]])/", &limits).unwrap();
         assert_eq!(camel.replace_all("FooBar", "_").unwrap(), "Foo_Bar");
+
+        // Escaped metacharacter delimiter preserves its backslash so `\|` stays literal `|`.
+        let pipe = CompiledRegexp::compile(r"|a\|b|", &limits).unwrap();
+        assert_eq!(pipe.replace_all("a|b a b", "-").unwrap(), "- a b");
     }
 
     #[test]

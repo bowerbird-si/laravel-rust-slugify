@@ -23,10 +23,8 @@ pub(crate) fn strip_tags(input: &str) -> String {
             continue;
         }
 
-        // Trailing '<' at end of input is stripped as an unclosed tag start?
-        // Wait: in PHP `strip_tags("a <")` returns "a <", while `strip_tags("<file")` returns "".
+        // Trailing '<' at end of input is stripped as an unclosed tag start (PHP `strip_tags("a <")` => `"a "`).
         if i + 1 >= len {
-            out.push(b'<');
             break;
         }
 
@@ -89,12 +87,10 @@ pub(crate) fn strip_tags(input: &str) -> String {
         }
 
         // Regular HTML/XML tag: <...>
-        // Note: PHP treats an unquoted '<' inside a tag as restarting/aborting to EOF if never closed,
-        // matching `"a <<b > c"` => `"a "`.
+        // PHP tracks nested unquoted '<' depth so `a<b<c>>d` => `ad` and `a<<b>c` => `a`.
         i += 1;
         let mut quote: u8 = 0;
-        let mut nested_lt = false;
-        let mut closed = false;
+        let mut depth: usize = 1;
         while i < len {
             let b = bytes[i];
             if quote != 0 {
@@ -106,20 +102,19 @@ pub(crate) fn strip_tags(input: &str) -> String {
                 quote = b;
                 i += 1;
             } else if b == b'<' {
-                nested_lt = true;
+                depth += 1;
                 i += 1;
             } else if b == b'>' {
+                depth -= 1;
                 i += 1;
-                if !nested_lt {
-                    closed = true;
+                if depth == 0 {
                     break;
                 }
-                // After seeing an unquoted '<' inside a tag (like `<<b > c`), PHP keeps discarding.
             } else {
                 i += 1;
             }
         }
-        if !closed {
+        if depth > 0 {
             break;
         }
     }
@@ -155,6 +150,11 @@ mod tests {
         );
         assert_eq!(strip_tags("Hello <> World"), "Hello  World");
         assert_eq!(strip_tags("a <<b > c"), "a ");
+        assert_eq!(strip_tags("a<b<c>>d"), "ad");
+        assert_eq!(strip_tags("a<<b>c"), "a");
+        assert_eq!(strip_tags("a<b<c>d>e"), "ae");
+        assert_eq!(strip_tags("a <"), "a ");
+        assert_eq!(strip_tags("a < "), "a < ");
         assert_eq!(strip_tags("Hello <\tfoo> World"), "Hello <\tfoo> World");
     }
 }
