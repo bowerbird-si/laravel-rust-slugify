@@ -5,7 +5,7 @@ Install `laravel-rust-slugify` (or the framework-free `laravel-rust-slugify-core
 ## Prerequisites
 
 - Rust 1.99 or newer (edition 2024)
-- Laravel for Rust `0.3` if you are using the `laravel-rust-slugify` adapter crate
+- Laravel for Rust `0.5` if you are using the `laravel-rust-slugify` adapter crate
 
 ## Installation
 

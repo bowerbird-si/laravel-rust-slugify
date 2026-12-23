@@ -1,7 +1,7 @@
 # laravel-rust-slugify
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-slugify/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-slugify/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-slugify?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-slugify) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-slugify?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-slugify) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%20145%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-brightgreen?style=flat&logo=rust)](https://github.com/bowerbird-si/laravel-rust-slugify/blob/main/crates/laravel-rust-slugify/src/lib.rs)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-slugify/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-slugify/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-slugify?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-slugify) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-slugify?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-slugify) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%20145%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-brightgreen?style=flat&logo=rust)](https://github.com/bowerbird-si/laravel-rust-slugify/blob/main/crates/laravel-rust-slugify/src/lib.rs) [![Discord](https://img.shields.io/badge/community-Discord-5865F2?style=flat&logo=discord)](https://bowerbird.si/community)
 <!-- /kit:badges -->
 
 Rust port of [`cocur/slugify`](https://github.com/cocur/slugify): multilingual URL slug generator with language rulesets and custom rules.
@@ -13,8 +13,8 @@ that PHP itself generates.
 
 ```toml
 [dependencies]
-laravel-rust = { version = "0.4", default-features = false }
-laravel-rust-slugify = "0.2"
+laravel-rust = { version = "0.5", default-features = false }
+laravel-rust-slugify = "0.3"
 ```
 
 ```rust
@@ -72,7 +72,7 @@ See the [guide](https://github.com/bowerbird-si/laravel-rust-slugify/blob/main/d
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-slugify` | `laravel-rust` 0.4 | 0.4.0 | 0.4.0 | 1.99 |
+| `laravel-rust-slugify` | `laravel-rust` 0.5 | 0.5.0 | 0.5.0 | 1.99 |
 | `laravel-rust-slugify-core` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 
